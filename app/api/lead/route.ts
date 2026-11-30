@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { metaEventIdFrom } from '@/lib/leadSource';
 
 export const runtime = 'nodejs';
 
@@ -17,6 +18,7 @@ type LeadPayload = {
   fbp?: string; // Facebook browser cookie
   fbc?: string; // Facebook click ID cookie
   event_source_url?: string;
+  event_id?: string; // made in the browser at submit and also sent with the Pixel event
 };
 
 function sha256(s: string) {
@@ -69,7 +71,8 @@ export async function POST(req: NextRequest) {
   if (body.fbp) user_data.fbp = body.fbp;
   if (body.fbc) user_data.fbc = body.fbc;
 
-  const eventId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  // Same id as the browser Pixel event, so Meta counts this lead once. Falls back to a server id.
+  const eventId = metaEventIdFrom(body.event_id) || `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
   const payload: Record<string, unknown> = {
     data: [

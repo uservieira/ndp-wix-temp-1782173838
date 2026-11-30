@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { leadSourceFrom, googleClickProps, type Attribution } from '@/lib/leadSource';
+import { leadSourceFrom, googleClickProps, metaEventIdFrom, type Attribution } from '@/lib/leadSource';
 import { sendOwnerAlert } from '@/lib/leadAlert';
 import { leadAutoText } from '@/lib/sms';
 import { saveSmsConsent, honeypot } from '@/lib/hubspot';
@@ -10,7 +10,7 @@ export const runtime = 'nodejs';
 // Previously went only to Formspree. Now: HubSpot contact + New Lead deal (with NDP Lead Source) + owner alert.
 type Body = {
   name?: string; phone?: string; scope?: string; sqft?: string; zip?: string; notes?: string;
-  smsConsent?: boolean; page?: string; company_website?: string; attribution?: Attribution | null;
+  smsConsent?: boolean; page?: string; company_website?: string; attribution?: Attribution | null; metaEventId?: string;
 };
 
 async function hubspot(b: Body, source: string) {
@@ -74,6 +74,6 @@ export async function POST(req: NextRequest) {
   const results = { hubspot: hs.status === 'fulfilled' ? hs.value : { ok: false }, alert: alert.status === 'fulfilled' ? alert.value : { email: 'rejected', sms: 'rejected' }, autoText: auto.status === 'fulfilled' ? auto.value : 'rejected' };
   // Keep the SMS consent answer on the HubSpot contact (yes/no, when, which form). Best effort, never blocks the lead.
   const consentSaved = await saveSmsConsent({ contactId: (results.hubspot as { contactId?: string }).contactId, phone: b.phone, consent: !!b.smsConsent, source: 'home_form' });
-  console.log(JSON.stringify({ event: 'home_lead_submit', name: b.name, source, results, consentSaved }));
+  console.log(JSON.stringify({ event: 'home_lead_submit', name: b.name, source, metaEventId: metaEventIdFrom(b.metaEventId), results, consentSaved }));
   return NextResponse.json({ ok: true, results });
 }

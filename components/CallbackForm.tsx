@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { BUSINESS_PHONE } from '@/lib/site';
 import { phoneError } from '@/lib/phone';
+import { savedAttribution, setUserData, userData } from '@/lib/clientTrack';
 
 type Props = { reference: string };
 
@@ -27,7 +28,7 @@ export default function CallbackForm({ reference }: Props) {
       const res = await fetch('/api/callback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, time, reference, smsConsent }),
+        body: JSON.stringify({ name, phone, time, reference, smsConsent, attribution: savedAttribution() }),
       });
       const json = await res.json();
       if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong.');
@@ -37,7 +38,10 @@ export default function CallbackForm({ reference }: Props) {
       if (typeof window !== 'undefined') {
         const w = window as unknown as { dataLayer?: unknown[]; fbq?: (...args: unknown[]) => void };
         w.dataLayer = w.dataLayer || [];
-        w.dataLayer.push({ event: 'ndp_lead_submit', form_name: 'callback_form', form_location: 'callback_page' });
+        // user_data goes first so the Google Ads tags can use it for enhanced conversions.
+        const ud = userData({ phone, name });
+        setUserData(ud);
+        w.dataLayer.push({ event: 'ndp_lead_submit', form_name: 'callback_form', form_location: 'callback_page', user_data: ud });
         w.dataLayer.push({ event: 'callback_requested', reference, time });
         if (w.fbq) w.fbq('track', 'Contact', { content_name: 'callback_form' });
       }

@@ -353,10 +353,29 @@
     var nameVal = (form.elements.name && form.elements.name.value) || '';
     var phoneVal = (form.elements.phone && form.elements.phone.value) || '';
 
+    // One id for this lead, shared by the Meta Pixel (below) and the server event, so Meta counts it once.
+    var metaEventId;
+    try { metaEventId = window.crypto.randomUUID(); } catch (e) { metaEventId = 'ndp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
+
+    // The visitor's own details for Google enhanced conversions (Google hashes them in the tag).
+    var ud = {};
+    var phoneDigits = phoneVal.replace(/\D/g, '');
+    if (phoneDigits.length === 10) ud.phone_number = '+1' + phoneDigits;
+    else if (phoneDigits.length === 11 && phoneDigits.charAt(0) === '1') ud.phone_number = '+' + phoneDigits;
+    var nameParts = nameVal.trim().split(/\s+/).filter(Boolean);
+    var zip5 = (zipVal.match(/\d{5}/) || [])[0];
+    if (nameParts.length || zip5) {
+      ud.address = { country: 'US' };
+      if (nameParts.length) ud.address.first_name = nameParts[0];
+      if (nameParts.length > 1) ud.address.last_name = nameParts.slice(1).join(' ');
+      if (zip5) ud.address.postal_code = zip5;
+    }
+
     fetch('/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        event_id: metaEventId,
         name: nameVal,
         phone: phoneVal,
         scope: scopeVal,
@@ -385,7 +404,8 @@
         smsConsent: smsConsent,
         page: window.location.pathname,
         company_website: (form.elements.company_website && form.elements.company_website.value) || '',
-        attribution: ndpSrc
+        attribution: ndpSrc,
+        metaEventId: metaEventId
       })
     }).catch(function() { /* Formspree is the fallback */ });
 
@@ -397,6 +417,7 @@
       if (res.ok) {
         form.classList.add('state-success');
         window.dataLayer = window.dataLayer || [];
+        if (ud.phone_number || ud.address) (function () { window.dataLayer.push(arguments); })('set', 'user_data', ud);
         window.dataLayer.push({
           'event': 'ndp_lead_submit',
           'form_location': 'v3_pplx_app',
@@ -404,7 +425,9 @@
           'sms_consent': smsConsent,
           'lead_scope': scopeVal,
           'lead_sqft': sqftVal,
-          'lead_zip': zipVal
+          'lead_zip': zipVal,
+          'meta_event_id': metaEventId,
+          'user_data': ud
         });
         if (typeof fbq === 'function') {
           fbq('track', 'Lead', {
@@ -412,7 +435,7 @@
             content_category: scopeVal,
             value: 300.00,
             currency: 'USD'
-          });
+          }, { eventID: metaEventId });
         }
         var _hsq = window._hsq = window._hsq || [];
         _hsq.push(['identify', {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { setUserData, userData } from '@/lib/clientTrack';
 
 const KEY = 'ndp_promo_popup_v1';
 const EXPIRES = new Date('2026-12-31T23:59:59-05:00');
@@ -66,7 +67,10 @@ export default function PromoPopup() {
       setState('done');
       try { localStorage.setItem(KEY, 'claimed'); } catch {}
       try {
-        (window as any).dataLayer?.push({ event: 'promo_popup_signup', promo: 'LVP10' });
+        // user_data goes first so the Google Ads conversion below can use it for enhanced conversions.
+        const ud = userData({ email, name });
+        setUserData(ud);
+        (window as any).dataLayer?.push({ event: 'promo_popup_signup', promo: 'LVP10', user_data: ud });
         (function () { (window as any).dataLayer?.push(arguments); } as (...a: unknown[]) => void)('event', 'conversion', { send_to: 'AW-18264120794/NGHXCMzJ17AdENq7gYVE', value: 50, currency: 'USD' });
         (window as any).fbq?.('track', 'Lead', { content_name: 'promo_popup_LVP10' });
       } catch {}

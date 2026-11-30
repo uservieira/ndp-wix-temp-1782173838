@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sendOwnerAlert } from '@/lib/leadAlert';
 import { leadAutoText } from '@/lib/sms';
 import { saveSmsConsent } from '@/lib/hubspot';
+import { leadSourceFrom, googleClickProps, type Attribution } from '@/lib/leadSource';
 
 export const runtime = 'nodejs';
 
@@ -16,6 +17,7 @@ type CallbackBody = {
   time: string;
   reference?: string;
   smsConsent?: boolean;
+  attribution?: Attribution | null; // saved first touch: UTMs and ad click IDs (gclid, gbraid, wbraid, fbclid)
 };
 
 async function updateHubSpotContact(body: CallbackBody): Promise<{ ok: boolean; error?: string; contactId?: string }> {
@@ -34,6 +36,10 @@ async function updateHubSpotContact(body: CallbackBody): Promise<{ ok: boolean; 
           phone: body.phone,
           lifecyclestage: 'lead',
           hs_lead_status: 'NEW',
+          // Where this person came from, and the Google click ID when there is one, so a callback
+          // lead can be matched back to the ad the same way a quote lead is.
+          ndp_lead_source: leadSourceFrom(body.attribution),
+          ...googleClickProps(body.attribution),
           message: `Callback request${body.reference ? ' for quote ' + body.reference : ''}. Best time: ${body.time}.`,
         },
       }),
@@ -87,6 +93,7 @@ export async function POST(req: NextRequest) {
       kind: 'Callback request',
       name: body.name,
       phone: body.phone,
+      source: leadSourceFrom(body.attribution),
       details: { 'Best time': body.time, Ref: body.reference },
       idem: `callback-${body.reference || body.phone.replace(/\D/g, '')}-${body.time}`,
     }),
@@ -103,6 +110,8 @@ export async function POST(req: NextRequest) {
     phone: body.phone,
     reference: body.reference,
     time: body.time,
+    source: leadSourceFrom(body.attribution),
+    clickId: Object.keys(googleClickProps(body.attribution)).join(',') || 'none',
     hubspot: h.status === 'fulfilled' ? h.value : { ok: false },
     sheet: s.status === 'fulfilled' ? s.value : { ok: false },
     autoText: auto.status === 'fulfilled' ? auto.value : 'rejected',

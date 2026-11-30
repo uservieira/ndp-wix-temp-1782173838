@@ -1,6 +1,7 @@
 'use client';
 
 import { phoneError } from '@/lib/phone';
+import { metaCookies, newEventId, savedAttribution, setUserData, userData } from '@/lib/clientTrack';
 import { useState, useEffect } from 'react';
 import { LVP_TIERS, PRICING, SUPPLIER, BASEBOARD_ADDON } from '@/lib/site';
 
@@ -403,6 +404,9 @@ export default function QuoteForm() {
     const finalQuote = calculateQuote(form);
     setQuote(finalQuote);
 
+    // One id for this lead, shared by the Meta Pixel (below) and the server event, so Meta counts it once.
+    const metaEventId = newEventId();
+
     try {
       const res = await fetch('/api/quote', {
         method: 'POST',
@@ -410,9 +414,10 @@ export default function QuoteForm() {
         body: JSON.stringify({
           ...form,
           calculatedQuote: finalQuote,
-          attribution: (() => {
-            try { return JSON.parse(localStorage.getItem('ndp_src') || 'null'); } catch { return null; }
-          })(),
+          attribution: savedAttribution(),
+          metaEventId,
+          ...metaCookies(),
+          pageUrl: window.location.href.slice(0, 500),
         }),
       });
       const json = await res.json();
@@ -421,13 +426,18 @@ export default function QuoteForm() {
       }
       setSubmitted(true);
 
-      // Fire dataLayer event for GTM / Google Ads conversion
+      // Fire dataLayer event for GTM / Google Ads conversion.
+      // user_data goes first so the Google Ads tags can use it for enhanced conversions.
+      const ud = userData({ email: form.email, phone: form.phone, name: form.name, zip: form.zip });
+      setUserData(ud);
       if (typeof window !== 'undefined' && (window as unknown as { dataLayer: unknown[] }).dataLayer) {
         (window as unknown as { dataLayer: unknown[] }).dataLayer.push({
           event: 'ndp_lead_submit',
           form_name: 'quote_form',
           form_location: 'form_page',
           lead_scope: form.scope,
+          meta_event_id: metaEventId,
+          user_data: ud,
         });
         (window as unknown as { dataLayer: unknown[] }).dataLayer.push({
           event: 'quote_form_submit',
@@ -448,7 +458,7 @@ export default function QuoteForm() {
           content_category: form.scope,
           value: 250,
           currency: 'USD',
-        });
+        }, { eventID: metaEventId });
       }
 
       // Redirect to thank-you page after 1.5s so conversions fire
