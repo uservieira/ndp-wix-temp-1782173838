@@ -1,5 +1,6 @@
 // Shared HTML-string chrome for the string-rendered pages (header nav pieces,
 // global footer, service-area links). React wrappers live in components/.
+import { geoCityHtml } from '@/lib/geo';
 import { CITY_LINKS, type Faq } from '@/data/cities';
 import { REVIEWS } from '@/data/reviews';
 import { BUSINESS, BUSINESS_PHONE, CLAIMS, HOURS } from '@/lib/site';
@@ -15,7 +16,7 @@ export function serviceAreasHtml(variant: 'section' | 'footer' = 'section'): str
   <div class="section-inner">
     <span class="eyebrow">Service areas</span>
     <h2 class="section-title" id="service-areas-title">Local LVP and tile crews, <em>close to home</em>.</h2>
-    <p class="sa-lead">We're based in Davenport and work about 30 miles around Lake Buena Vista, including Orlando, Kissimmee, Clermont, Haines City, Winter Haven and Lakeland. Pick your city for local pricing, ZIP codes, and the questions homeowners there ask us most. Need tile? See <a href="/tile">tile installation</a>, or read our <a href="/reviews">Google reviews</a>.</p>
+    <p class="sa-lead">Serving ${geoCityHtml()} and surrounding areas. Cities we work in include Orlando, Kissimmee, Clermont, Haines City, Winter Haven and Lakeland. Pick your city for local pricing, ZIP codes, and the questions homeowners there ask us most. Need tile? See <a href="/tile">tile installation</a>, or read our <a href="/reviews">Google reviews</a>.</p>
     <ul class="sa-grid">${CITY_LINKS.map((c) => `<li><a class="sa-link" href="${c.path}"><span class="sa-name">${c.anchor}</span><span class="sa-county">${c.name}, FL · ${c.county}</span></a></li>`).join('')}</ul>
   </div>
 </section>`;
@@ -165,7 +166,8 @@ export function siteFooterHtml(): string {
         <li><strong class="footer-nap-name">${BUSINESS.name}</strong></li>
         <li><a href="tel:${BUSINESS_PHONE.e164}">${BUSINESS_PHONE.display}</a></li>
         <li><a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></li>
-        <li><span>${BUSINESS.baseLine}</span></li>
+        <li><span>Based in Davenport, FL</span></li>
+        <li><span>Serving ${geoCityHtml()} and surrounding areas</span></li>
       </ul>
       ${SOCIAL_HTML}
       <h4 class="footer-hours-title">Hours</h4>

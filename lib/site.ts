@@ -19,7 +19,7 @@ export const BUSINESS = {
   region: 'FL',
   postalCode: '33837',
   country: 'US',
-  baseLine: 'Based in Davenport, FL — serving Orlando to Lakeland',
+  baseLine: 'Based in Davenport, FL — serving Orlando and surrounding areas',
   gbpUrl: 'https://maps.google.com/maps?cid=4112163857791290688',
   social: [
     'https://www.facebook.com/newdesign.pro',

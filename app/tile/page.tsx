@@ -1,3 +1,4 @@
+import { geoCityHtml } from '@/lib/geo';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { BUSINESS_PHONE, CLAIMS } from '@/lib/site';
@@ -221,7 +222,7 @@ const PAGE_HTML = `
         <h2>At New Design Pro, we transform spaces with <span class="hl">quality and commitment.</span></h2>
       </div>
       <div class="mission-body">
-        <p>${CLAIMS.experienceText} We specialize in flooring installation, tile, finish carpentry, painting, and interior finish work for homes around Lake Buena Vista, Orlando, Kissimmee, Davenport and Lakeland.</p>
+        <p>${CLAIMS.experienceText} We specialize in flooring installation, tile, finish carpentry, painting, and interior finish work for homes in ${geoCityHtml()} and surrounding areas, including Kissimmee, Davenport and Lakeland.</p>
         <p>Our skilled team delivers clean, modern spaces with attention to detail — on time, on budget, and without the showroom markup.</p>
       </div>
     </div>
@@ -294,7 +295,7 @@ ${tileFaqHtml()}
           </div>
           <div>
             <dt>Service area</dt>
-            <dd>About 30 miles around Lake Buena Vista: Orlando, Kissimmee, Davenport, Clermont, Haines City, Winter Haven, Lakeland &amp; nearby</dd>
+            <dd>${geoCityHtml()} and surrounding areas: Kissimmee, Davenport, Clermont, Haines City, Winter Haven, Lakeland &amp; nearby</dd>
           </div>
           <div>
             <dt>Payment methods</dt>
