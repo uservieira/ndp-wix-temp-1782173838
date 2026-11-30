@@ -117,8 +117,10 @@ export const SUPPLIER = {
 
 // Owner-confirmed claims. Route all insurance / experience wording through here.
 export const CLAIMS = {
-  insured: false,
+  // Owner-confirmed 2026-11-29: general liability via Huios Construction LLC. Never say "fully insured" or imply workers' comp.
+  insured: true,
   insuranceNote: 'Certificate of insurance available on request.',
+  insuranceText: 'Insured. Certificate of insurance available on request.',
   experienceText: 'An LLC since 2024, with experienced installers.',
   experienceShort: 'LLC since 2024',
 } as const;

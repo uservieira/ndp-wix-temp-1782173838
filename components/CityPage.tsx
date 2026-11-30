@@ -83,7 +83,8 @@ function processHtml(c: City): string {
 <h3>Sequence the work</h3>
 <p>Floors and tile go first, then trim, then paint. If other trades are involved, their work is scheduled before ours so nothing gets torn up twice.</p>
 <h3>Daily cleanup and a final walkthrough</h3>
-<p>We clean up at the end of each day and walk the finished rooms with you before the final payment.</p>`;
+<p>We clean up at the end of each day and walk the finished rooms with you before the final payment.</p>
+<p class="city-trust"><strong>Insured.</strong> ${CLAIMS.insuranceNote}</p>`;
   }
   return `<h2>${esc(c.processH2)}</h2>
 <h3>Free in-home measure</h3>
@@ -93,7 +94,8 @@ function processHtml(c: City): string {
 <h3>Tear-out and prep</h3>
 <p>We move your furniture, pull up the old flooring, and haul it away. Then we deal with the subfloor: grinding high spots, filling low ones, and putting down the right underlayment.</p>
 <h3>Install and finish</h3>
-<p>Planks click in fast when the prep is right. Baseboards and transitions go in at the end, and the site gets cleaned before we leave.</p>`;
+<p>Planks click in fast when the prep is right. Baseboards and transitions go in at the end, and the site gets cleaned before we leave.</p>
+<p class="city-trust"><strong>Insured.</strong> ${CLAIMS.insuranceNote}</p>`;
 }
 
 export function cityPageHtml(c: City): string {

@@ -72,6 +72,10 @@ export const HOME_FAQS: Faq[] = [
     a: `For most Central Florida homes, yes. Durato rates its SPC core waterproof, and SPC vinyl plank handles humidity better than laminate, and it installs right over a leveled concrete slab.`,
   },
   {
+    q: 'Are you insured?',
+    a: `Yes. New Design Pro is insured, with general liability coverage held by Huios Construction LLC. Certificate of insurance available on request, and we can send it before your job starts.`,
+  },
+  {
     q: 'How do I get a quote?',
     a: `Call or text (561) 809-3864, or get a price range online at newdesignpro.com/form. We do a free in-home measure, send a written quote typically within 24 hours, and typically a 50% deposit books your install date.`,
   },
