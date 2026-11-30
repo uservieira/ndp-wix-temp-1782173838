@@ -49,6 +49,7 @@
     b.addEventListener('click', function () {
       document.querySelectorAll('.v6-cats button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var f = b.getAttribute('data-f');
+      openList();
       document.querySelectorAll('.v6-grp').forEach(function (g) { g.hidden = !(f === 'all' || g.getAttribute('data-g') === f); });
       if (f !== 'all') {
         var first = document.querySelector('.v6-grp[data-g="' + f + '"] .v6-plank');
@@ -56,6 +57,24 @@
       }
     });
   });
+  // Phones: show the first 12 planks, then "See all" (CSS only collapses at phone width).
+  var list = $('v6-list'), more = $('v6-more');
+  function openList() {
+    if (!list || !list.classList.contains('is-short')) return;
+    list.classList.remove('is-short');
+    if (more) more.setAttribute('aria-expanded', 'true');
+  }
+  if (list && more) {
+    var planks = list.querySelectorAll('.v6-plank');
+    if (planks.length > 12) {
+      for (var n = 12; n < planks.length; n++) planks[n].classList.add('v6-x');
+      list.querySelectorAll('.v6-grp').forEach(function (g) {
+        if (!g.querySelector('.v6-plank:not(.v6-x)')) g.classList.add('v6-x');
+      });
+      list.classList.add('is-short');
+      more.addEventListener('click', function () { openList(); track('rios_colors_see_all', {}); });
+    }
+  }
   var q = $('v6-pq');
   if (q) q.addEventListener('click', function () { track('rios_quote_cta', { color: $('v6-pn').textContent }); });
   var start = document.querySelector('.v6-plank[data-g="v-evo-xl"][data-s="caramel"]') || document.querySelector('.v6-plank');

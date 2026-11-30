@@ -2,8 +2,8 @@
 // global footer, service-area links). React wrappers live in components/.
 import { geoCityHtml } from '@/lib/geo';
 import { CITY_LINKS, type Faq } from '@/data/cities';
-import { REVIEWS } from '@/data/reviews';
-import { BUSINESS, BUSINESS_PHONE, CLAIMS, HOURS } from '@/lib/site';
+import { REVIEWS, STRIP_REVIEWS } from '@/data/reviews';
+import { BUSINESS, BUSINESS_PHONE, CLAIMS, HOURS, MEASURE_CTA } from '@/lib/site';
 
 export function serviceAreasHtml(variant: 'section' | 'footer' = 'section'): string {
   const items = CITY_LINKS.map(
@@ -103,7 +103,7 @@ export function reviewStripHtml(opts: { eyebrow?: string; title?: string } = {})
     <span class="eyebrow">${opts.eyebrow ?? 'Google reviews'}</span>
     <h2 class="section-title" id="reviews-title">${opts.title ?? 'Words from <em>real jobs</em>.'}</h2>
     <div class="review-grid">
-      ${REVIEWS.slice(0, 2).map((r) => reviewCardHtml(r)).join('\n      ')}
+      ${STRIP_REVIEWS.map((r) => reviewCardHtml(r)).join('\n      ')}
     </div>
     <div class="review-cta">
       <a class="btn btn-ghost" href="${BUSINESS.gbpUrl}" target="_blank" rel="noopener">Read our reviews on Google</a>
@@ -156,7 +156,7 @@ export function siteFooterHtml(): string {
         <li><a href="/warranty">Written warranty</a></li>
         <li><a href="/no-surprise-charges">No surprise charges</a></li>
         <li><a href="/in-home-showroom">In-Home Showroom</a></li>
-        <li><a href="/form">Get a quote</a></li>
+        <li><a href="${MEASURE_CTA.href}">${MEASURE_CTA.label}</a></li>
       </ul>
     </div>
 

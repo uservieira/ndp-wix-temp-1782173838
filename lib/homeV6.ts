@@ -1,9 +1,9 @@
 // Homepage "option 6" (Oct 2026): Bright showroom hero + Duralast plank picker,
 // logo C type (Archivo condensed) and the yard-sign palette.
 import { geoCityHtml } from '@/lib/geo';
-import { BUSINESS_PHONE, SUPPLIER } from '@/lib/site';
+import { BUSINESS_PHONE, CLAIMS, MEASURE_CTA, SUPPLIER } from '@/lib/site';
 import { DURALAST_COLLECTIONS } from '@/data/duralast';
-import { REVIEWS } from '@/data/reviews';
+import { HERO_REVIEW, STRIP_REVIEWS } from '@/data/reviews';
 import { CITY_LINKS } from '@/data/cities';
 import { PROJECTS } from '@/data/projects';
 import { HOME_FAQS } from '@/data/faqs';
@@ -14,13 +14,25 @@ const esc = (s: string) =>
 
 const TOTAL_COLORS = DURALAST_COLLECTIONS.reduce((n, c) => n + c.colors.length, 0);
 
+
+// One named Google review plus the insurance line, shown right under the hero buttons.
+export function heroProofHtml(cls = 'v6-proof'): string {
+  const r = HERO_REVIEW;
+  return `<figure class="${cls}">
+      <blockquote><span class="hp-stars" role="img" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}</span><p>“${esc(r.excerpt ?? r.text)}”</p></blockquote>
+      <figcaption><b>${esc(r.author)}</b>, Google review · <a href="/reviews">Read all reviews</a></figcaption>
+      <p class="hp-ins">${esc(CLAIMS.insuranceText)}</p>
+    </figure>`;
+}
+
 export function v6HeroHtml(): string {
   return `
 <section class="v6-hero" id="top">
   <h1>Floors you'll <em>love</em> walking on.</h1>
   <div class="v6-lede">
     <p>${SUPPLIER.name} luxury vinyl, supplied and installed across Central Florida. One honest price per square foot, set right on the page.</p>
-    <div class="v6-ctas"><a class="v6-btn" href="/form">Get my free measure</a><a class="v6-btn line" href="#lvp-colors">Browse ${TOTAL_COLORS} colors</a></div>
+    <div class="v6-ctas"><a class="v6-btn" href="${MEASURE_CTA.href}">${MEASURE_CTA.label}</a><a class="v6-btn line" href="#lvp-colors">Browse ${TOTAL_COLORS} colors</a></div>
+    ${heroProofHtml()}
   </div>
   <div class="v6-img">
     <picture>
@@ -117,7 +129,7 @@ export function v6ColorsHtml(): string {
     <p class="v6-intro">All ${TOTAL_COLORS} ${SUPPLIER.name} colors we install. Pick a collection, then tap any color to see it in a room, with its specs.</p>
     <div class="v6-cats" role="group" aria-label="Collections">${cats}</div>
     <div class="v6-floor">
-      <div class="v6-list">${groups}</div>
+      <div class="v6-list" id="v6-list">${groups}<button type="button" class="v6-more" id="v6-more" aria-expanded="false" aria-controls="v6-list">See all ${TOTAL_COLORS} colors</button></div>
       <div class="v6-preview" id="v6-preview" aria-live="polite">
         <img id="v6-pv" src="/assets/duralast/${start.slug}/${sc.s}-room-md.webp" alt="${esc(sc.n)} ${esc(start.name)} plank in a room" width="800" height="534" />
         <h3 id="v6-pn">${esc(sc.n)}</h3>
@@ -154,7 +166,7 @@ export function v6StepsHtml(): string {
 }
 
 export function v6ReviewsHtml(): string {
-  const q = REVIEWS.slice(0, 2)
+  const q = STRIP_REVIEWS
     .map(
       (r) =>
         `<blockquote><p>“${esc(r.text)}”</p><cite><span class="v6-stars" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</span><b>${esc(r.author)}</b>, Google review</cite></blockquote>`,
@@ -185,7 +197,7 @@ export function v6FinalHtml(): string {
 <section class="v6-final">
   <div class="v6-wrap">
     <div><h2>Ready for floors you'll <em>love?</em></h2><p>Free in-home measure. Written quote typically within 24 hours.</p></div>
-    <div class="v6-ctas"><a class="v6-btn light" href="/form">Get my price</a><a class="v6-btn line light" href="tel:${BUSINESS_PHONE.e164}">Call ${BUSINESS_PHONE.display}</a></div>
+    <div class="v6-ctas"><a class="v6-btn light" href="${MEASURE_CTA.href}">${MEASURE_CTA.label}</a><a class="v6-btn line light" href="tel:${BUSINESS_PHONE.e164}">Call ${BUSINESS_PHONE.display}</a></div>
   </div>
 </section>`;
 }

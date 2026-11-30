@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { REVIEWS } from '@/data/reviews';
 import { cityHeaderHtml, reviewCardHtml, siteFooterHtml } from '@/lib/chrome';
-import { BUSINESS, CLAIMS } from '@/lib/site';
+import { BUSINESS, CLAIMS, MEASURE_CTA } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Google Reviews from Central Florida Homeowners',
@@ -55,8 +55,8 @@ ${cityHeaderHtml()}
 <section class="post-cta">
   <div class="pc-inner">
     <h2>Have a project in <em>mind</em>?</h2>
-    <a class="btn btn-white" href="/form">
-      Request a free quote
+    <a class="btn btn-white" href="${MEASURE_CTA.href}">
+      ${MEASURE_CTA.label}
       ${ARROW}
     </a>
   </div>

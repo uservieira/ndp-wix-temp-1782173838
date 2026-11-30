@@ -6,7 +6,7 @@ import { getCity, type City, type Section } from '@/data/cities';
 import { getPost } from '@/data/blog';
 import { cityHeaderHtml, reviewStripHtml, siteFooterHtml } from '@/lib/chrome';
 import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
-import { BUSINESS, BUSINESS_PHONE, CLAIMS, BASEBOARD_ADDON } from '@/lib/site';
+import { BUSINESS, BUSINESS_PHONE, CLAIMS, BASEBOARD_ADDON, MEASURE_CTA } from '@/lib/site';
 import { priceText } from '@/lib/pricingHtml';
 import { PROJECTS } from '@/data/projects';
 import { projectCaseHtml } from '@/lib/projectHtml';
@@ -158,7 +158,7 @@ ${faqs}
 
 <h2>Get a real number for your ${esc(c.name)} home</h2>
 <p>Every home is a little different, so the honest answer to "what will mine cost" is: let me see it. The measure is free, and you'll have a written quote typically within 24 hours.</p>
-<p><a href="/form"><strong>Send me the details of your space</strong></a> or call <a href="tel:${BUSINESS_PHONE.e164}">${BUSINESS_PHONE.display}</a> and I'll get you a real number, fast.</p>
+<p class="article-cta"><a class="btn btn-primary" href="${MEASURE_CTA.href}">${MEASURE_CTA.label} ${ARROW}</a> <a class="btn btn-ghost" href="tel:${BUSINESS_PHONE.e164}">Call ${BUSINESS_PHONE.display}</a></p>
 
     </div>
   </div>
@@ -168,8 +168,8 @@ ${faqs}
   <section class="post-cta">
     <div class="pc-inner">
       <h2>Ready to get a <em>real number</em> for your job?</h2>
-      <a class="btn btn-white" href="/form">
-        Get a free quote
+      <a class="btn btn-white" href="${MEASURE_CTA.href}">
+        ${MEASURE_CTA.label}
         ${ARROW}
       </a>
     </div>

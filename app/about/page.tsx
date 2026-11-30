@@ -134,7 +134,7 @@ const PAGE_HTML = `
     <h2>Ready for a <em>real number?</em></h2>
     <p>We'll come measure the space and send you a written quote — free, no obligation, no hard sell.</p>
     <a class="btn btn-primary" href="/#contact">
-      Get a free measure
+      Free in-home measure
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>

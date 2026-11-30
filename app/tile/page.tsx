@@ -82,7 +82,7 @@ const PAGE_HTML = `
             How tile is quoted
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#contact">Get a free measure</a>
+          <a class="btn btn-ghost" href="#contact">Free in-home measure</a>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
@@ -206,7 +206,7 @@ const PAGE_HTML = `
       <figure><img src="/assets/projects/kissimmee-summer-kitchen/h09-shower-tile-md.webp" alt="Shower wall tile set with a leveling system" loading="lazy" /><figcaption>Leveling clips keep every edge flush.</figcaption></figure>
     </div>
 
-    <div class="tq-cta"><a class="btn btn-primary" href="#contact">Book a free measure
+    <div class="tq-cta"><a class="btn btn-primary" href="#contact">Free in-home measure
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>

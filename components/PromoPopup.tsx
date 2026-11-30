@@ -3,10 +3,13 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { setUserData, userData } from '@/lib/clientTrack';
+import { BUSINESS_PHONE, MEASURE_CTA } from '@/lib/site';
 
 const KEY = 'ndp_promo_popup_v1';
 const EXPIRES = new Date('2026-12-31T23:59:59-05:00');
-const SKIP_PATHS = ['/form', '/review', '/refer', '/quote-follow-ups'];
+const SKIP_PATHS = ['/form', '/callback', '/review', '/refer', '/quote-follow-ups'];
+const WAIT_MS = 45000; // never sooner than this unless the visitor is halfway down the page
+const SCROLL_SHARE = 0.5;
 
 export default function PromoPopup() {
   const pathname = usePathname() || '/';
@@ -32,10 +35,17 @@ export default function PromoPopup() {
       setOpen(true);
       try { (window as any).dataLayer?.push({ event: 'promo_popup_view', promo: 'LVP10' }); } catch {}
     };
-    const t = window.setTimeout(show, window.matchMedia('(max-width: 768px)').matches ? 6000 : 2500);
+    // Opens at 50% scroll, or after 45 seconds once the visitor has left the first screen.
+    // It never opens on top of the first screen.
+    const pastFirstScreen = () => window.scrollY > window.innerHeight * 0.6;
+    let timeUp = false;
+    const t = window.setTimeout(() => {
+      timeUp = true;
+      if (pastFirstScreen()) show();
+    }, WAIT_MS);
     const onScroll = () => {
       const h = document.documentElement;
-      if (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) > 0.4) show();
+      if (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) >= SCROLL_SHARE || (timeUp && pastFirstScreen())) show();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { window.clearTimeout(t); window.removeEventListener('scroll', onScroll); };
@@ -106,13 +116,14 @@ export default function PromoPopup() {
               {state === 'error' && <p className="promo-pop-err">Please enter your first name and a valid email address.</p>}
               <p className="promo-pop-fine">We&apos;ll only email you about this offer and your quote. Unsubscribe anytime.</p>
               <button type="button" className="promo-pop-no" onClick={close}>No thanks, I&apos;ll pay full price</button>
+              <a className="promo-pop-call" href={`tel:${BUSINESS_PHONE.e164}`}>Rather talk? Call {BUSINESS_PHONE.display}</a>
             </>
           ) : (
             <>
               <h2 id="promo-pop-title">You&apos;re in. Here&apos;s your code:</h2>
               <div className="promo-pop-code">LVP10</div>
               <p>Screenshot it or write it down. Enter it on the quote form for 10% off any supplied LVP package, through Dec 31, 2026.</p>
-              <a className="promo-pop-cta" href="/form" onClick={() => setOpen(false)}>Get my price</a>
+              <a className="promo-pop-cta" href={MEASURE_CTA.href} onClick={() => setOpen(false)}>{MEASURE_CTA.label}</a>
               <button type="button" className="promo-pop-no" onClick={() => setOpen(false)}>Close</button>
             </>
           )}

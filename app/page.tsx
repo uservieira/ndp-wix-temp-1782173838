@@ -1,7 +1,7 @@
 import { geoCityHtml } from '@/lib/geo';
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { BUSINESS_PHONE } from '@/lib/site';
+import { BUSINESS_PHONE, MEASURE_CTA } from '@/lib/site';
 import { siteFooterHtml } from '@/lib/chrome';
 import JsonLd from '@/components/JsonLd';
 import { faqPageSchema } from '@/lib/schema';
@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: { absolute: 'LVP Flooring Installation, Davenport & Kissimmee FL | New Design Pro' },
   alternates: { canonical: '/' },
 };
+
+// Flooring jobs lead the homepage catalog. Phones show the first three, then "See all projects".
+const HOME_PROJECTS = [...PROJECTS.filter((p) => p.kind === 'LVP flooring'), ...PROJECTS.filter((p) => p.kind !== 'LVP flooring')];
 
 const HOMEPAGE_HTML = `
 
@@ -55,7 +58,7 @@ const HOMEPAGE_HTML = `
     <a href="/reviews">Reviews</a>
     <a href="/blog">Blog</a>
     <a href="/about">About</a>
-    <a class="nav-refer" href="/form">Get a quote</a>
+    <a class="nav-refer" href="${MEASURE_CTA.href}">${MEASURE_CTA.label}</a>
     <a href="#footer">Contact</a>
   </nav>
 
@@ -68,6 +71,30 @@ const HOMEPAGE_HTML = `
 </header>
 
 ${v6HeroHtml()}
+
+${v6PackagesHtml()}
+${v6ColorsHtml()}
+
+<!-- ================================================================
+     PROJECT CATALOG: one card per real job (data/projects.ts)
+     ================================================================ -->
+<section id="project-catalog">
+  <div class="section-inner">
+    <div class="section-head" style="text-align:center; margin-bottom:clamp(28px,5vw,44px);">
+      <span class="eyebrow">Real jobs, real photos</span>
+      <h2 class="section-title" style="margin-left:auto;margin-right:auto;">What we've <em>done lately</em>.</h2>
+      <p class="section-lede" style="margin-left:auto;margin-right:auto;">Floors, showers, summer kitchens and more around Central Florida. Tap a job to see how we built it, step by step.</p>
+    </div>
+    <div class="tile-gallery-grid">
+      ${projectCatalogHtml(HOME_PROJECTS, 3)}
+    </div>
+    <div class="lvp-color-cta">
+      <a class="btn btn-primary" href="/projects">See all projects</a>
+    </div>
+  </div>
+</section>
+${v6StepsHtml()}
+${v6ReviewsHtml()}
 
 <!-- ================================================================
      REFER & EARN CALLOUT
@@ -86,29 +113,6 @@ ${v6HeroHtml()}
     </div>
   </div>
 </section>
-${v6PackagesHtml()}
-${v6ColorsHtml()}
-
-<!-- ================================================================
-     PROJECT CATALOG: one card per real job (data/projects.ts)
-     ================================================================ -->
-<section id="project-catalog">
-  <div class="section-inner">
-    <div class="section-head" style="text-align:center; margin-bottom:clamp(28px,5vw,44px);">
-      <span class="eyebrow">Real jobs, real photos</span>
-      <h2 class="section-title" style="margin-left:auto;margin-right:auto;">What we've <em>done lately</em>.</h2>
-      <p class="section-lede" style="margin-left:auto;margin-right:auto;">Floors, showers, summer kitchens and more around Central Florida. Tap a job to see how we built it, step by step.</p>
-    </div>
-    <div class="tile-gallery-grid">
-      ${projectCatalogHtml(PROJECTS)}
-    </div>
-    <div class="lvp-color-cta">
-      <a class="btn btn-primary" href="/projects">See all projects</a>
-    </div>
-  </div>
-</section>
-${v6StepsHtml()}
-${v6ReviewsHtml()}
 ${v6AreasHtml()}
 
 
@@ -129,7 +133,7 @@ ${v6FinalHtml()}
       <div class="contact-info">
         <span class="eyebrow">Free measure, no hard sell</span>
         <h2 class="section-title">Ready to <em>book a walkthrough?</em></h2>
-        <p class="section-lede">Text is fastest. We'll come by, measure the space, and send a written quote typically within 24 hours. Free — no obligation.</p>
+        <p class="section-lede"><a class="text-us" href="sms:${BUSINESS_PHONE.e164}">Text is fastest</a>. We'll come by, measure the space, and send a written quote typically within 24 hours. Free — no obligation.</p>
 
         <dl>
           <div>
