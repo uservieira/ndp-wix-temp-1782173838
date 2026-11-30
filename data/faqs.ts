@@ -82,15 +82,15 @@ export const HOME_FAQS: Faq[] = [
 export const LVP_PROCESS_FAQS: Faq[] = [
   {
     q: 'How long does LVP installation take for a 3-bedroom house?',
-    a: `Most whole-home LVP jobs of about 1,500 sq ft take three to four days. Two rooms and a hallway often take two. Tile removal, slab leveling and stairs add time. After the free in-home measure, your written quote includes an honest day count for your home, not a best-case guess.`,
+    a: `Most homes take two to three days. Two rooms and a hallway usually take about two days, and a whole home of 1,500 sq ft or more is closer to three to four. Tile removal, slab leveling and stairs add time. Your written quote includes an honest day count after the free in-home measure.`,
   },
   {
     q: 'Do I need to remove old tile before installing LVP?',
-    a: `Not always. SPC plank can float over old tile that is flat, fully bonded and not cracked, with deep grout lines filled. Tile removal is usually better when tiles are loose or hollow, or when the extra height would cause problems at doors, cabinets and transitions. We check this at the free measure.`,
+    a: `It depends on the tile and the slab. Loose, cracked or hollow tile, deep grout lines and extra floor height at doors, cabinets and transitions all matter. We check at the free measure whether the tile must come out, and if it does, tile removal is added to your written quote.`,
   },
   {
     q: 'Can LVP go over a concrete slab in Florida?',
-    a: `Yes. SPC luxury vinyl plank floats over a clean, flat, dry concrete slab, which is how most Central Florida homes are built. We grind high spots, fill low ones and put down the underlayment or moisture barrier the manufacturer calls for, because slab prep is what keeps a floating floor tight.`,
+    a: `Yes. SPC luxury vinyl plank floats over a clean, flat, dry concrete slab, which is how most Central Florida homes are built. Slab prep is what keeps a floating floor tight, so we check flatness at the free measure and list any leveling or moisture barrier on your written quote.`,
   },
   {
     q: 'What should I ask a flooring installer before hiring?',
@@ -98,10 +98,10 @@ export const LVP_PROCESS_FAQS: Faq[] = [
   },
   {
     q: 'How do I prepare my home for flooring installation?',
-    a: `Clear small items, breakables and anything on the floor of closets. We move the furniture, but plan where pets and kids will be. Keep the AC running so the planks and the slab stay at normal indoor temperature, and leave a clear path and parking near the door for material.`,
+    a: `Clear small items, breakables and anything on closet floors. We move the furniture. Plan where pets and kids will be during the work. Keep the AC running so the planks and the slab stay at normal indoor temperature, and leave a clear path and parking for material.`,
   },
   {
     q: 'Is vinyl plank good for homes with pets in Florida?',
-    a: `For most pet homes, yes. Durato rates its SPC core waterproof, so accidents can be wiped up instead of soaking in. A thicker 20-mil wear layer holds up better to claws than a thinner one, and keeping nails trimmed helps. Heavy dents come from furniture more often than from pets.`,
+    a: `For most pet homes, yes. With a waterproof SPC core (per Durato), accidents can be wiped up instead of soaking in. A thicker 20-mil wear layer holds up better to claws than a thinner one, and keeping nails trimmed helps. Heavy dents come from furniture more often than from pets.`,
   },
 ];
