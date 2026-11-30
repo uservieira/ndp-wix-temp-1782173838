@@ -145,7 +145,7 @@ export function v6StepsHtml(): string {
     <p class="v6-intro">Three steps, start to finish.</p>
     <ol class="v6-steps">
       <li><span class="v6-n">1</span><h3>Free measure</h3><p>We measure every room, check the subfloor and bring real plank samples.</p></li>
-      <li><span class="v6-n">2</span><h3>Written quote, typically in 24 hours</h3><p>One price per square foot, in writing. 50% deposit books your date.</p></li>
+      <li><span class="v6-n">2</span><h3>Written quote, typically in 24 hours</h3><p>One price per square foot, in writing. We go over payment and scheduling at the free in-home measure.</p></li>
       <li><span class="v6-n">3</span><h3>Install and cleanup</h3><p>Most homes take two to three days. We haul the debris and walk the job with you.</p></li>
     </ol>
   </div>

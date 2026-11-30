@@ -93,8 +93,8 @@ const PAGE_HTML = `
             <span class="label">Written quote<br/>after the measure</span>
           </div>
           <div class="hero-stat">
-            <span class="num">50<small>%</small></span>
-            <span class="label">Deposit,<br/>balance at completion</span>
+            <span class="num">In<small>writing</small></span>
+            <span class="label">Itemized quote,<br/>every line listed</span>
           </div>
         </div>
       </div>
@@ -195,7 +195,7 @@ const PAGE_HTML = `
           <li>Prep: demo, leveling, membranes and backer board</li>
           <li>Grout type, sealing, trims and transitions</li>
           <li>A day-by-day schedule, including cure time</li>
-          <li>Payment: 50% deposit, balance at completion</li>
+          <li>Payment and scheduling, gone over at the free measure</li>
         </ul>
       </div>
     </div>

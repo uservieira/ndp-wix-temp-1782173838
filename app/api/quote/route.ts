@@ -112,8 +112,7 @@ async function sendResendEmail(body: QuoteBody, reference: string): Promise<{ ok
         <ol style="margin:0 0 0 20px;padding:0;font-size:14px;line-height:1.7;color:#3A342B;">
           <li>Daniel will text or call you to schedule the free in-home measure (usually same day or next day)</li>
           <li>We measure, walk through material choices, and confirm final price</li>
-          <li>50% deposit, we schedule the install (usually within 5–7 days)</li>
-          <li>Job done, 50% balance at completion</li>
+          <li>We go over payment and scheduling at the measure</li>
         </ol>
       </div>
 

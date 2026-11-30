@@ -72,8 +72,12 @@ export const HOME_FAQS: Faq[] = [
     a: `For most Central Florida homes, yes. Durato rates its SPC core waterproof, and SPC vinyl plank handles humidity better than laminate, and it installs right over a leveled concrete slab.`,
   },
   {
+    q: 'Are you insured?',
+    a: `Yes. New Design Pro is insured, with general liability coverage held by Huios Construction LLC. Certificate of insurance available on request, and we can send it before your job starts.`,
+  },
+  {
     q: 'How do I get a quote?',
-    a: `Call or text (561) 809-3864, or get a price range online at newdesignpro.com/form. We do a free in-home measure, send a written quote typically within 24 hours, and a 50% deposit books your install date.`,
+    a: `Call or text (561) 809-3864, or get a price range online at newdesignpro.com/form. We do a free in-home measure, send a written quote typically within 24 hours. We go over payment and scheduling at the free in-home measure.`,
   },
 ];
 
@@ -94,11 +98,11 @@ export const LVP_PROCESS_FAQS: Faq[] = [
   },
   {
     q: 'What should I ask a flooring installer before hiring?',
-    a: `Ask for a written, itemized quote that lists removal, slab prep, baseboards and haul-away. Ask which brand and wear layer you are getting, what the workmanship warranty covers and for how long, who will do the work, what the deposit is and how many days the job will take.`,
+    a: `Ask for a written, itemized quote that lists removal, slab prep, baseboards and haul-away. Ask which brand and wear layer you are getting, what the workmanship warranty covers and for how long, who will do the work, how payment works and how many days the job will take.`,
   },
   {
     q: 'How do I prepare my home for flooring installation?',
-    a: `Clear small items, breakables and anything on closet floors. We move the furniture. Plan where pets and kids will be during the work. Keep the AC running so the planks and the slab stay at normal indoor temperature, and leave a clear path and parking for material.`,
+    a: `Clear small items, breakables and anything on closet floors. We go over furniture and prep at the free measure. Plan where pets and kids will be during the work. Keep the AC running so the planks and the slab stay at normal indoor temperature, and leave a clear path and parking for material.`,
   },
   {
     q: 'Is vinyl plank good for homes with pets in Florida?',

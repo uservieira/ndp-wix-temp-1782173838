@@ -1,5 +1,5 @@
 // Exact wording for the quote follow-up (approved by Daniel, Nov 2026).
-// Rules: no prices, no timelines, no licensing/insurance/certification claims, no "waterproof",
+// Rules: no prices, no timelines, no licensing/certification claims (insurance only as CLAIMS.insuranceText), no "waterproof",
 // no language mentions. Every text ends with STOP language.
 import { createHmac, timingSafeEqual } from 'crypto';
 import { emailSignature, textSignature } from '@/lib/emailSignature';

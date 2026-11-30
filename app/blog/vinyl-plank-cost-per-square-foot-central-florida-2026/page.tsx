@@ -112,7 +112,7 @@ const PAGE_HTML = `
 <p>The tier you pick is the biggest factor. After that it's really just square footage, stairs, and whether your slab needs serious leveling, which I'll flag when I measure so there are no surprises. I don't pad the quote with fuel surcharges or "disposal fees." Haul-away is included on supplied jobs.</p>
 
 <h2>How to get your exact number</h2>
-<p>Multiply your square footage by the tier you want and you'll be within a few hundred dollars of your quote. For the exact figure, I measure free and send a written quote the same day. You can review every tier on my <a href="/#lvp-pricing">homepage pricing section</a>, and if you're still deciding between materials, my post on <a href="/blog/lvp-vs-laminate-florida-humidity">LVP vs laminate</a> is worth a read. When you're ready, <a href="/#contact">send me your details</a> and I'll get you a real number.</p>
+<p>Multiply your square footage by the tier you want and you'll be within a few hundred dollars of your quote. For the exact figure, I measure free and send a written quote typically within 24 hours. You can review every tier on my <a href="/#lvp-pricing">homepage pricing section</a>, and if you're still deciding between materials, my post on <a href="/blog/lvp-vs-laminate-florida-humidity">LVP vs laminate</a> is worth a read. When you're ready, <a href="/#contact">send me your details</a> and I'll get you a real number.</p>
     </div>
   </div>
 

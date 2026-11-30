@@ -33,6 +33,7 @@ export function GET() {
 - Google Business Profile: ${BUSINESS.gbpUrl}
 - Hours: ${hours}
 - Experience: ${CLAIMS.experienceText}
+- Insurance: ${CLAIMS.insuranceText} General liability coverage through ${BUSINESS.legalName}.
 - Licensed-trade work (electrical, plumbing and similar) is coordinated with licensed trade partners.
 - Service area: ${SERVICE_AREA.map((c) => `${c}, FL`).join('; ')}
 
@@ -40,7 +41,7 @@ export function GET() {
 ${tiers}
 - New baseboards: $${BASEBOARD_ADDON.price.toFixed(2)}/linear ft add-on on any package.
 - Tile, labor-only installs and stairs are quoted after a free in-home measure.
-- ${PRICING.quoteTurnaround}. ${PRICING.depositPct}% deposit to schedule.
+- ${PRICING.quoteTurnaround}. Payment and scheduling are gone over at the free in-home measure.
 
 ## Written warranty (workmanship, in writing on every job)
 ${WARRANTY_TIERS.map((t) => `- ${t.tier} (${t.price}): ${t.term}`).join('\n')}
