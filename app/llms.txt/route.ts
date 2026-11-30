@@ -40,7 +40,7 @@ export function GET() {
 ${tiers}
 - New baseboards: $${BASEBOARD_ADDON.price.toFixed(2)}/linear ft add-on on any package.
 - Tile, labor-only installs and stairs are quoted after a free in-home measure.
-- ${PRICING.quoteTurnaround}. ${PRICING.depositPct}% deposit to schedule.
+- ${PRICING.quoteTurnaround}. Typically ${PRICING.depositPct}% deposit to schedule.
 
 ## Written warranty (workmanship, in writing on every job)
 ${WARRANTY_TIERS.map((t) => `- ${t.tier} (${t.price}): ${t.term}`).join('\n')}

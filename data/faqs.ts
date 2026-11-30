@@ -73,7 +73,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: 'How do I get a quote?',
-    a: `Call or text (561) 809-3864, or get a price range online at newdesignpro.com/form. We do a free in-home measure, send a written quote typically within 24 hours, and a 50% deposit books your install date.`,
+    a: `Call or text (561) 809-3864, or get a price range online at newdesignpro.com/form. We do a free in-home measure, send a written quote typically within 24 hours, and typically a 50% deposit books your install date.`,
   },
 ];
 

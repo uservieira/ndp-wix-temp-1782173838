@@ -73,7 +73,7 @@ export const CITIES: City[] = [
         ],
         list: [
           `The measure can happen with your property manager on site or over a video call, and the written quote comes by email, typically within 24 hours.`,
-          `The 50% deposit holds your date. The balance is due when the work is done and you've seen it, in person or in photos.`,
+          `Typically a 50% deposit holds your date. The balance is due when the work is done and you've seen it, in person or in photos.`,
           `We send photos as the job moves: after demo, after leveling, and when the last transition is in.`,
           `Keep a box of leftover planks in the closet. If a plank is ever damaged, a repair becomes a swap instead of a hunt for a discontinued color.`,
         ],
@@ -95,7 +95,7 @@ export const CITIES: City[] = [
       },
       {
         q: 'Can you work on my vacation home while I live out of state?',
-        a: `Yes. We can do the measure with your property manager or over a video call, email the written quote, and send photos at each stage. The 50% deposit holds the date and the balance is due when the work is done.`,
+        a: `Yes. We can do the measure with your property manager or over a video call, email the written quote, and send photos at each stage. Typically a 50% deposit holds the date and the balance is due when the work is done.`,
       },
       {
         q: 'Should I do the whole house or just the main living areas?',
@@ -167,7 +167,7 @@ export const CITIES: City[] = [
         `A lot of Kissimmee calls come from owners and managers of vacation rentals. Your concern is different from a homeowner's: every day the unit is blocked is a day of lost bookings. Here's how I plan those jobs.`,
       ],
       list: [
-        `We schedule the install in a gap between bookings and lock the date with the 50% deposit, so you can block the calendar with confidence.`,
+        `We schedule the install in a gap between bookings and lock the date with the deposit (typically 50%), so you can block the calendar with confidence.`,
         `Prep and install for a typical rental floor take about two to three days once the old flooring is out. The written quote gives you the real number for your square footage.`,
         `For rentals I usually recommend the 20-mil wear layer. Rolling luggage, sandy flip-flops, and pool traffic are hard on a floor, and the thicker wear layer holds up better between deep cleans.`,
         `If your property manager or HOA has rules on work hours, parking, or dumpsters, send them over and we'll plan around them.`,
@@ -559,7 +559,7 @@ export const CITIES: City[] = [
       },
       {
         q: 'How is a remodel quoted?',
-        a: `After a free in-home walkthrough. LVP starts at $4.99/sqft supplied and installed. Floor tile, trim, and paint are quoted by scope after the measure. You get a written quote typically within 24 hours, and a 50% deposit holds the date.`,
+        a: `After a free in-home walkthrough. LVP starts at $4.99/sqft supplied and installed. Floor tile, trim, and paint are quoted by scope after the measure. You get a written quote typically within 24 hours, and typically a 50% deposit holds the date.`,
       },
       {
         q: 'Can we live in the house during the work?',

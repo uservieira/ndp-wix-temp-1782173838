@@ -81,7 +81,7 @@ const PAGE_HTML = `
 <p>People get nervous about having a crew in the house, so here's exactly what happens once you book.</p>
 
 <h3>Before we start</h3>
-<p>I come out and measure for free, usually within 24 hours of your call, and send you a written quote the same day. Once you're good with the number, it's 50% down to hold your spot on the calendar and the other 50% when the job's done and you're happy. I don't ask for the full amount up front, ever.</p>
+<p>I come out and measure for free, usually within 24 hours of your call, and send you a written quote typically within 24 hours. Once you're good with the number, it's typically 50% down to hold your spot on the calendar and the other 50% when the job's done and you're happy. I don't ask for the full amount up front, ever.</p>
 
 <h3>Day one: tear-out and prep</h3>
 <p>We move your furniture, pull up the old carpet or tile, and haul it away. Then comes the part that separates a floor that lasts from one that fails in two years: the subfloor. In Central Florida a lot of slabs aren't level, and if you lay plank over a bad slab you'll feel it flex and hear it click. We check it, grind or fill the low spots, and get it flat before a single plank goes down.</p>
@@ -93,7 +93,7 @@ const PAGE_HTML = `
 <p>Our climate is hard on flooring. Humidity, sliding glass doors letting in afternoon storms, kids and dogs tracking in pool water. Durato rates its SPC core waterproof, so the plank holds up to spills and humidity better than laminate, and the wear layer resists scratches. If you want to understand why it holds up better than laminate down here, I wrote a whole breakdown on <a href="/blog/lvp-vs-laminate-florida-humidity">LVP vs laminate in Florida humidity</a>.</p>
 
 <h2>Getting a real number for your place</h2>
-<p>Every house is a little different, so the honest answer to "what will mine cost" is: let me measure it. It's free, it takes about twenty minutes, and you'll have a written quote in your hand the same day. You can see all my LVP tiers laid out on the <a href="/#lvp-pricing">pricing section of my homepage</a>, or just <a href="/#contact">send me the details of your space</a> and I'll get you a number fast.</p>
+<p>Every house is a little different, so the honest answer to "what will mine cost" is: let me measure it. It's free, it takes about twenty minutes, and you'll have a written quote typically within 24 hours. You can see all my LVP tiers laid out on the <a href="/#lvp-pricing">pricing section of my homepage</a>, or just <a href="/#contact">send me the details of your space</a> and I'll get you a number fast.</p>
     </div>
   </div>
 

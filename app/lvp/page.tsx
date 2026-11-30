@@ -71,8 +71,8 @@ ${job ? `<section class="city-featured-job">\n<h2>A recent job, before the furni
 <h2>How an install runs, step by step</h2>
 <h3>Free in-home measure</h3>
 <p>I come out to your home and measure the space. It's free, it takes about twenty minutes, and you get a written quote typically within 24 hours.</p>
-<h3>50% deposit holds the calendar</h3>
-<p>Once you say go, a 50% deposit locks your start date. The remaining 50% is due after the job's done and you're happy. I don't ask for the full amount up front.</p>
+<h3>Typically 50% deposit holds the calendar</h3>
+<p>Once you say go, typically a 50% deposit locks your start date. The remaining 50% is due after the job's done and you're happy. I don't ask for the full amount up front.</p>
 <h3>Tear-out and prep</h3>
 <p>We move your furniture, pull up the old flooring, and haul it away. Then we deal with the subfloor: grinding high spots, filling low ones, and putting down the right underlayment. That prep is what keeps a floating floor quiet and flat for years.</p>
 <h3>Install and finish</h3>

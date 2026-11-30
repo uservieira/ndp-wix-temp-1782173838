@@ -94,7 +94,7 @@ const PAGE_HTML = `
           </div>
           <div class="hero-stat">
             <span class="num">50<small>%</small></span>
-            <span class="label">Deposit,<br/>balance at completion</span>
+            <span class="label">Typical deposit,<br/>balance at completion</span>
           </div>
         </div>
       </div>
@@ -195,7 +195,7 @@ const PAGE_HTML = `
           <li>Prep: demo, leveling, membranes and backer board</li>
           <li>Grout type, sealing, trims and transitions</li>
           <li>A day-by-day schedule, including cure time</li>
-          <li>Payment: 50% deposit, balance at completion</li>
+          <li>Payment: typically 50% deposit, balance at completion</li>
         </ul>
       </div>
     </div>
