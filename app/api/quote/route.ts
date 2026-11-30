@@ -1,4 +1,4 @@
-import { leadSourceFrom, googleClickProps, type Attribution } from '@/lib/leadSource';
+import { leadSourceFrom, googleClickProps, metaEventIdFrom, type Attribution } from '@/lib/leadSource';
 import { NextRequest, NextResponse } from 'next/server';
 import { sendOwnerAlert } from '@/lib/leadAlert';
 import { leadAutoText } from '@/lib/sms';
@@ -32,6 +32,10 @@ type QuoteBody = {
   smsConsent?: boolean;
   notes?: string;
   attribution?: Attribution | null;
+  metaEventId?: string; // made in the browser at submit, shared with the Pixel so Meta counts the lead once
+  fbp?: string;
+  fbc?: string;
+  pageUrl?: string;
   calculatedQuote?: {
     low: number;
     high: number;
@@ -344,14 +348,16 @@ async function fireMetaCapi(body: QuoteBody, reference: string, ip?: string, use
   if (zip) user_data.zp = sha256(zip);
   if (ip) user_data.client_ip_address = ip;
   if (userAgent) user_data.client_user_agent = userAgent;
+  if (body.fbp && /^fb\.[\w.-]{5,200}$/.test(body.fbp)) user_data.fbp = body.fbp;
+  if (body.fbc && /^fb\.[\w.-]{5,400}$/.test(body.fbc)) user_data.fbc = body.fbc;
 
-  const eventId = `lead_${reference}`;
+  const eventId = metaEventIdFrom(body.metaEventId) || `lead_${reference}`;
   const payload: Record<string, unknown> = {
     data: [{
       event_name: 'Lead',
       event_time: Math.floor(Date.now() / 1000),
       action_source: 'website',
-      event_source_url: 'https://www.newdesignpro.com/form',
+      event_source_url: /^https:\/\/(www\.)?newdesignpro\.com\//.test(body.pageUrl || '') ? body.pageUrl!.slice(0, 500) : 'https://www.newdesignpro.com/form',
       event_id: eventId,
       user_data,
       custom_data: {

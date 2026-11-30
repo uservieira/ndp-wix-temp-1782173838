@@ -4,6 +4,11 @@ name: Facebook lead alerts
 # triggers the email + text alert on newdesignpro.com. Each run polls for
 # ~28 minutes; a new run starts every 10 minutes and replaces the old one,
 # so coverage is continuous. Logs show counts only, never lead details.
+#
+# If the check keeps failing (the site answers ok:false, an error code, or
+# nothing at all), the run turns red so the outage is visible in GitHub and
+# GitHub emails the repo owner. It goes red at most once every 6 hours and
+# keeps polling in between, so a real outage is loud without flooding the inbox.
 
 on:
   schedule:
@@ -26,20 +31,51 @@ jobs:
       - name: Poll for new leads
         env:
           POLL_SECRET: ${{ secrets.FB_POLL_SECRET }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           end=$(( $(date +%s) + 28*60 ))
           # First poll looks back 20h to catch anything missed while GitHub delayed
           # scheduled runs (duplicates are blocked by per-lead idempotency keys).
+          # It stays at 20h until a poll succeeds, so leads from an outage are picked up after it ends.
           lookback=72000
+          bad=0
           while [ "$(date +%s)" -lt "$end" ]; do
+            rm -f /tmp/r.json
             code=$(curl -s -o /tmp/r.json -w '%{http_code}' --max-time 50 \
               -H "x-poll-secret: $POLL_SECRET" \
-              "https://www.newdesignpro.com/api/fb-leads/poll?lookback=$lookback" || echo 000)
-            echo "$(date -u +%H:%M:%S) http=$code alerted=$(jq -r '.alerted // "?"' /tmp/r.json 2>/dev/null) ok=$(jq -r '.ok // "?"' /tmp/r.json 2>/dev/null)"
-            lookback=900
+              "https://www.newdesignpro.com/api/fb-leads/poll?lookback=$lookback" || true)
+            [ -n "$code" ] || code=000
+            # "// \"?\"" would turn a real false into "?", which is how the last outage went unseen.
+            ok=$(jq -r 'if .ok == true then "true" elif .ok == false then "false" else "?" end' /tmp/r.json 2>/dev/null || echo "?")
+            alerted=$(jq -r '.alerted // "?"' /tmp/r.json 2>/dev/null || echo "?")
+            # Error codes only. Form IDs are stripped because this repo and its logs are public.
+            errs=$(jq -r '[(.errors // [])[] | tostring | sub("^form_[0-9]+:"; "")] | unique | join(",")' /tmp/r.json 2>/dev/null || true)
+            [ -n "$errs" ] || errs=$(jq -r '.error // empty' /tmp/r.json 2>/dev/null | tr -cd 'a-z0-9_' | cut -c1-40 || true)
+            ok=${ok:-?}; alerted=${alerted:-?}
+            echo "$(date -u +%H:%M:%S) http=$code alerted=$alerted ok=$ok${errs:+ errors=$errs}"
+            if [ "$code" = "200" ] && [ "$ok" = "true" ]; then
+              bad=0
+              lookback=900
+            else
+              bad=$((bad + 1))
+              if [ "$bad" -ge 3 ]; then
+                recent=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow fb-lead-alerts.yml --status failure \
+                  --limit 20 --json createdAt \
+                  --jq '[.[] | select((.createdAt | fromdateiso8601) > (now - 21600))] | length' 2>/dev/null || echo unknown)
+                if [ "$recent" = "0" ]; then
+                  echo "::error::Facebook lead check is failing (http=$code ok=$ok${errs:+ errors=$errs}). New Instant Form leads are not being alerted. Check Leads Center in Meta Business Suite."
+                  exit 1
+                fi
+                echo "::warning::Facebook lead check still failing (http=$code ok=$ok${errs:+ errors=$errs}). Earlier red runs in the last 6 hours: $recent."
+                bad=0
+              fi
+            fi
             sleep 90
           done
+      # Runs after a failed poll too, so checking continues. Not after a cancel:
+      # every new run cancels the one before it, and that must not start another.
       - name: Start the next run (GitHub delays cron by hours, so chain runs)
+        if: success() || failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run fb-lead-alerts.yml --repo "$GITHUB_REPOSITORY" --ref main
