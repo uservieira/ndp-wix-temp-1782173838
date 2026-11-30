@@ -5,7 +5,7 @@ import Script from 'next/script';
 import JsonLd from '@/components/JsonLd';
 import { esc } from '@/components/CityPage';
 import { getCity } from '@/data/cities';
-import { HOME_FAQS } from '@/data/faqs';
+import { HOME_FAQS, LVP_PROCESS_FAQS } from '@/data/faqs';
 import { PROJECTS } from '@/data/projects';
 import { cityHeaderHtml, reviewStripHtml, siteFooterHtml } from '@/lib/chrome';
 import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: { title: `${TITLE} | ${BUSINESS.name}`, description: DESC, url: PATH },
 };
 
-const FAQS = HOME_FAQS.filter((f) => !/portugu/i.test(f.q));
+const FAQS = [...HOME_FAQS.filter((f) => !/portugu/i.test(f.q)), ...LVP_PROCESS_FAQS];
 const CITY_LINKS = ['davenport', 'kissimmee', 'clermont', 'haines-city', 'winter-haven', 'lakeland'].map(getCity);
 const ARROW =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

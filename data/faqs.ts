@@ -76,3 +76,32 @@ export const HOME_FAQS: Faq[] = [
     a: `Call or text (561) 809-3864, or get a price range online at newdesignpro.com/form. We do a free in-home measure, send a written quote typically within 24 hours, and a 50% deposit books your install date.`,
   },
 ];
+
+// /lvp process Q&A: answer-first (40-60 words), no prices, for AI answer engines.
+// Visible on /lvp and mirrored in its FAQPage JSON-LD. Added from the 2026-11-29 AI citation baseline.
+export const LVP_PROCESS_FAQS: Faq[] = [
+  {
+    q: 'How long does LVP installation take for a 3-bedroom house?',
+    a: `Most homes take two to three days. Two rooms and a hallway usually take about two days, and a whole home of 1,500 sq ft or more is closer to three to four. Tile removal, slab leveling and stairs add time. Your written quote includes an honest day count after the free in-home measure.`,
+  },
+  {
+    q: 'Do I need to remove old tile before installing LVP?',
+    a: `It depends on the tile and the slab. Loose, cracked or hollow tile, deep grout lines and extra floor height at doors, cabinets and transitions all matter. We check at the free measure whether the tile must come out, and if it does, tile removal is added to your written quote.`,
+  },
+  {
+    q: 'Can LVP go over a concrete slab in Florida?',
+    a: `Yes. SPC luxury vinyl plank floats over a clean, flat, dry concrete slab, which is how most Central Florida homes are built. Slab prep is what keeps a floating floor tight, so we check flatness at the free measure and list any leveling or moisture barrier on your written quote.`,
+  },
+  {
+    q: 'What should I ask a flooring installer before hiring?',
+    a: `Ask for a written, itemized quote that lists removal, slab prep, baseboards and haul-away. Ask which brand and wear layer you are getting, what the workmanship warranty covers and for how long, who will do the work, what the deposit is and how many days the job will take.`,
+  },
+  {
+    q: 'How do I prepare my home for flooring installation?',
+    a: `Clear small items, breakables and anything on closet floors. We move the furniture. Plan where pets and kids will be during the work. Keep the AC running so the planks and the slab stay at normal indoor temperature, and leave a clear path and parking for material.`,
+  },
+  {
+    q: 'Is vinyl plank good for homes with pets in Florida?',
+    a: `For most pet homes, yes. With a waterproof SPC core (per Durato), accidents can be wiped up instead of soaking in. A thicker 20-mil wear layer holds up better to claws than a thinner one, and keeping nails trimmed helps. Heavy dents come from furniture more often than from pets.`,
+  },
+];
