@@ -7,6 +7,7 @@ import { BLOG_POSTS } from '@/data/blog';
 import { holoAsBlogPosts } from '@/lib/holo/posts';
 import { PROJECTS } from '@/data/projects';
 import { REVIEWS } from '@/data/reviews';
+import { LVP_PROCESS_FAQS } from '@/data/faqs';
 import { WARRANTY_TIERS, WARRANTY_COVERS, WARRANTY_EXCLUDES, SHOWROOM, NO_SURPRISE } from '@/data/trust';
 
 export const dynamic = 'force-static';
@@ -76,6 +77,10 @@ ${projects}
 ## Customer reviews (Google)
 ${REVIEWS.map((r) => `- ${r.rating}-star Google review from ${r.author}`).join('\n')}
 - All reviews: ${SITE_URL}/reviews
+
+## Common questions (short answers)
+${LVP_PROCESS_FAQS.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
+- More answers: ${SITE_URL}/lvp
 
 ## Guides
 ${posts}
