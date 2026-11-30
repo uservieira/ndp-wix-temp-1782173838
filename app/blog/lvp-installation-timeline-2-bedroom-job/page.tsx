@@ -66,7 +66,7 @@ const PAGE_HTML = `
 
 <h2>Day one</h2>
 <h3>Morning: protect, move, tear out</h3>
-<p>We showed up around 8, laid down protection on the path from the door, and started moving furniture out of the first bedroom. Then the carpet and pad came up and went straight into the trailer for haul-away. Pulling carpet is quick, the padding staples take a little longer, but both rooms and the hall were bare by late morning.</p>
+<p>We showed up around 8, laid down protection on the path from the door, and started on the first bedroom. Then the carpet and pad came up and went straight into the trailer for haul-away. Pulling carpet is quick, the padding staples take a little longer, but both rooms and the hall were bare by late morning.</p>
 
 <h3>Midday: the part that matters, subfloor prep</h3>
 <p>This is where a lot of the day goes, and it's the part cheap crews skip. We scraped the slab clean, checked it for level with a straightedge, and knocked down a couple of high spots and filled a low spot near the hall. If you don't do this, the floor flexes and clicks later. A flat slab is the whole foundation of a floor that feels solid, so I never rush it.</p>
@@ -84,7 +84,7 @@ const PAGE_HTML = `
 <p>We came back and finished laying the hallway, which ties the two rooms together, then did all the detail cuts, around door jambs, closet tracks, and the HVAC return. Detail cutting is slow, careful work but it's what makes a floor look built-in instead of dropped in.</p>
 
 <h3>Afternoon: baseboards, transitions, cleanup</h3>
-<p>New baseboards went on to cover the expansion gap and give it a clean finish, transitions went in at the doorways, and we moved the furniture back. Then we vacuumed and wiped everything down. By mid-afternoon on day two the homeowner was walking on their new floor.</p>
+<p>New baseboards went on to cover the expansion gap and give it a clean finish, and transitions went in at the doorways. Then we vacuumed and wiped everything down. By mid-afternoon on day two the homeowner was walking on their new floor.</p>
 
 <blockquote class="note">Two rooms and a hallway, start to walking on it, in two days. That's normal for LVP when the slab cooperates.</blockquote>
 

@@ -49,7 +49,7 @@ export const CITIES: City[] = [
       'Vinyl plank flooring in Davenport, FL from a local installer based in Davenport (33837). Free in-home measure, honest slab prep, and a written, itemized quote.',
     kicker: 'Davenport, FL · Polk County · Our home base',
     h1: 'Vinyl plank flooring in Davenport, FL',
-    byline: 'Based in Davenport 33837. Supplied & installed from $4.99/sqft plus material tax. Typically 50% deposit, written quote typically within 24 hours.',
+    byline: 'Based in Davenport 33837. Supplied & installed from $4.99/sqft plus material tax. Written quote typically within 24 hours.',
     heroImage: '/assets/lvp-livingroom-lg.webp',
     zips: ['33837', '33896', '33897'],
     poBoxZips: ['33836'],
@@ -73,7 +73,7 @@ export const CITIES: City[] = [
         ],
         list: [
           `The measure can happen with your property manager on site or over a video call, and the written quote comes by email, typically within 24 hours.`,
-          `Typically a 50% deposit holds your date. The balance is due when the work is done and you've seen it, in person or in photos.`,
+          `We go over payment and scheduling at the free measure, in person or on the video call.`,
           `We send photos as the job moves: after demo, after leveling, and when the last transition is in.`,
           `Keep a box of leftover planks in the closet. If a plank is ever damaged, a repair becomes a swap instead of a hunt for a discontinued color.`,
         ],
@@ -95,7 +95,7 @@ export const CITIES: City[] = [
       },
       {
         q: 'Can you work on my vacation home while I live out of state?',
-        a: `Yes. We can do the measure with your property manager or over a video call, email the written quote, and send photos at each stage. Typically a 50% deposit holds the date and the balance is due when the work is done.`,
+        a: `Yes. We can do the measure with your property manager or over a video call, email the written quote, and send photos at each stage. We go over payment and scheduling at the measure.`,
       },
       {
         q: 'Should I do the whole house or just the main living areas?',
@@ -136,7 +136,7 @@ export const CITIES: City[] = [
       'LVP installed in Kissimmee, FL from $4.99/sqft plus material tax. Slab flatness and moisture-sign checks, rental-friendly scheduling, quote typically in 24 hrs.',
     kicker: 'Kissimmee, FL · Osceola County',
     h1: 'Luxury vinyl plank flooring in Kissimmee, installed right',
-    byline: 'A short drive from our Davenport base. Supplied & installed from $4.99/sqft plus material tax. Typically 50% deposit, written quote typically within 24 hours.',
+    byline: 'A short drive from our Davenport base. Supplied & installed from $4.99/sqft plus material tax. Written quote typically within 24 hours.',
     heroImage: '/blog-img/lvp-kissimmee-hero.webp',
     zips: ['34741', '34743', '34744', '34746', '34747', '34758', '34759'],
     poBoxZips: ['34742', '34745'],
@@ -167,7 +167,7 @@ export const CITIES: City[] = [
         `A lot of Kissimmee calls come from owners and managers of vacation rentals. Your concern is different from a homeowner's: every day the unit is blocked is a day of lost bookings. Here's how I plan those jobs.`,
       ],
       list: [
-        `We schedule the install in a gap between bookings and lock the date with the deposit (typically 50%), so you can block the calendar with confidence.`,
+        `We schedule the install in a gap between bookings, so you can block the calendar with confidence. Payment and scheduling are gone over at the free measure.`,
         `Prep and install for a typical rental floor take about two to three days once the old flooring is out. The written quote gives you the real number for your square footage.`,
         `For rentals I usually recommend the 20-mil wear layer. Rolling luggage, sandy flip-flops, and pool traffic are hard on a floor, and the thicker wear layer holds up better between deep cleans.`,
         `If your property manager or HOA has rules on work hours, parking, or dumpsters, send them over and we'll plan around them.`,
@@ -191,7 +191,7 @@ export const CITIES: City[] = [
       },
       {
         q: 'Do I need to move my furniture?',
-        a: `No. We move standard furniture out of the way and put it back. Pianos, safes, and very heavy pieces we'll talk through at the measure.`,
+        a: `We go over furniture and prep at the free measure. Your written quote spells out what's included, so you know before install day.`,
       },
     ],
     neighbors: ['davenport', 'clermont'],
@@ -212,7 +212,7 @@ export const CITIES: City[] = [
       'Vinyl plank flooring installation in Haines City, FL 33844. Builder carpet out, slab leveled, SPC plank in. Free in-home measure and a written, itemized quote.',
     kicker: 'Haines City, FL · Polk County',
     h1: 'Luxury vinyl plank flooring in Haines City',
-    byline: 'SPC vinyl plank, from $4.99/sqft plus material tax, supplied and installed. Typically 50% deposit, written quote typically within 24 hours.',
+    byline: 'SPC vinyl plank, from $4.99/sqft plus material tax, supplied and installed. Written quote typically within 24 hours.',
     heroImage: '/assets/lvp-hallway-lg.webp',
     zips: ['33844'],
     poBoxZips: ['33845'],
@@ -500,7 +500,7 @@ export const CITIES: City[] = [
     anchor: 'Flooring & interior remodeling in Davenport',
     title: 'Flooring & Interior Remodeling in Davenport, FL',
     description:
-      'Flooring and interior remodeling in Davenport, FL: LVP, tile, trim, and paint finish work from a locally owned company. Typically 50% deposit, written quote typically within 24 hours.',
+      'Flooring and interior remodeling in Davenport, FL: LVP, tile, trim, and paint finish work from a locally owned company. Written quote typically within 24 hours.',
     kicker: 'Davenport, FL · Polk County · Interior remodeling',
     h1: 'Flooring and interior remodeling in Davenport',
     byline: 'Floors, tile, trim, and paint, from a locally owned company in Davenport. LVP from $4.99/sqft plus material tax, tile quoted after a free measure. Written quote typically within 24 hours.',
@@ -559,7 +559,7 @@ export const CITIES: City[] = [
       },
       {
         q: 'How is a remodel quoted?',
-        a: `After a free in-home walkthrough. LVP starts at $4.99/sqft supplied and installed. Floor tile, trim, and paint are quoted by scope after the measure. You get a written quote typically within 24 hours, and typically a 50% deposit holds the date.`,
+        a: `After a free in-home walkthrough. LVP starts at $4.99/sqft supplied and installed. Floor tile, trim, and paint are quoted by scope after the measure. You get a written quote typically within 24 hours. We go over payment and scheduling at the free in-home measure.`,
       },
       {
         q: 'Can we live in the house during the work?',

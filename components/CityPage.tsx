@@ -63,7 +63,7 @@ function pricingHtml(c: City): string {
   <div class="pp-item"><span class="pp-num">Quoted</span><span class="pp-label">Floor &amp; shower tile (free in-home measure)</span></div>
   <div class="pp-item"><span class="pp-num">Quoted</span><span class="pp-label">Trim &amp; paint (in-home walkthrough)</span></div>
 </div>
-<p>LVP floors are priced per square foot, supplied and installed. Floor tile, shower walls, trim, and paint depend on the scope, so they're quoted after a free walkthrough. Tile is either yours or sourced for your job. Every quote is written, itemized, and in your inbox within 24 hours. Typically a 50% deposit holds your start date, and the balance is due when the work is done.</p>`;
+<p>LVP floors are priced per square foot, supplied and installed. Floor tile, shower walls, trim, and paint depend on the scope, so they're quoted after a free walkthrough. Tile is either yours or sourced for your job. Every quote is written, itemized, and in your inbox typically within 24 hours. We go over payment and scheduling at the free in-home measure.</p>`;
   }
   return `<h2>${esc(c.pricingH2)}</h2>
 <div class="pull-price">
@@ -89,10 +89,10 @@ function processHtml(c: City): string {
   return `<h2>${esc(c.processH2)}</h2>
 <h3>Free in-home measure</h3>
 <p>I come out to your ${esc(c.name)} home and measure the space. It's free, it takes about twenty minutes, and you get a written quote typically within 24 hours.</p>
-<h3>Typically 50% deposit holds the calendar</h3>
-<p>Once you say go, typically a 50% deposit locks your start date. The remaining 50% is due after the job's done and you're happy. I don't ask for the full amount up front.</p>
+<h3>Payment and scheduling</h3>
+<p>We go over payment and scheduling at the free in-home measure. You get the plan in writing before anything starts.</p>
 <h3>Tear-out and prep</h3>
-<p>We move your furniture, pull up the old flooring, and haul it away. Then we deal with the subfloor: grinding high spots, filling low ones, and putting down the right underlayment.</p>
+<p>We go over furniture and prep at the free measure. On install day we pull up the old flooring and haul it away. Then we deal with the subfloor: grinding high spots, filling low ones, and putting down the right underlayment.</p>
 <h3>Install and finish</h3>
 <p>Planks click in fast when the prep is right. Baseboards and transitions go in at the end, and the site gets cleaned before we leave.</p>
 <p class="city-trust"><strong>Insured.</strong> ${CLAIMS.insuranceNote}</p>`;

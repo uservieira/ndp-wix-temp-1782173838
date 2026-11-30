@@ -171,7 +171,7 @@ export function pricingFineHtml(): string {
   return `<div class="pricing-fine">
       <div><strong>New baseboards</strong>$${BASEBOARD_ADDON.price.toFixed(2)}/linear ft add-on, any package</div>
       <div><strong>Stairs</strong>${PRICING.stairsQuoted}</div>
-      <div><strong>Deposit</strong>Typically 50% down · balance at completion</div>
+      <div><strong>Payment</strong>Gone over at the free in-home measure</div>
       <div><strong>Free measure</strong>Written quote typically within 24 hours in Central FL</div>
     </div>`;
 }
