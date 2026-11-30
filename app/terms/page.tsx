@@ -72,7 +72,7 @@ const PAGE_HTML = `
     <p>New Design Pro is a residential remodeling and flooring installation business. All work is subject to a separate written services agreement, which will detail scope, price, deposit, timeline, warranties, and cancellation terms. We are not a licensed general contractor. Any licensed-trade work is coordinated with licensed trade partners. ${CLAIMS.insuranceText}</p>
 
     <h2>Payments</h2>
-    <p>A 50% deposit is typically required to schedule an installation, with the balance due upon completion. Third-party financing (e.g. Wisetack) may be available through independent providers; New Design Pro is not the lender and does not underwrite, approve, or guarantee any financing.</p>
+    <p>A 50% deposit is typically required to schedule an installation, with the balance due upon completion.</p>
 
     <h2>Intellectual property</h2>
     <p>All content on newdesignpro.com — including photographs, text, logos, and video — is owned by Huios Construction LLC or its licensors. You may not copy, reproduce, or redistribute content without written permission.</p>
