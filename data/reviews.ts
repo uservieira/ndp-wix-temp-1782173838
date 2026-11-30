@@ -5,10 +5,22 @@ export type Review = {
   rating: 1 | 2 | 3 | 4 | 5;
   date: string; // ISO date the review was posted
   text: string;
+  // Optional shorter quote for tight spots (hero). Must be whole sentences lifted
+  // word for word from `text`, in order, with nothing changed.
+  excerpt?: string;
   source: 'Google';
 };
 
 export const REVIEWS: Review[] = [
+  {
+    author: 'Tom Anischko',
+    rating: 5,
+    date: '2026-11-25',
+    text: "New Design Pro- We are extremely happy with the job this flooring company did installing our luxury Vinyl Flooring! The workmanship was excellent, the attention to detail was outstanding and the finished floors looked beautiful. The entire process went smoothly. We couldn't be more pleased with the result. The transition pieces were perfect. They did a fantastic job, and we would highly recommend this company to anyone considering new flooring. If you are looking for quality work, honest pricing, and beautiful finished product,  look no further! New Design Pro is the only company I will use for flooring.  Great job, guy's, thanks, Daniel.",
+    excerpt:
+      'We are extremely happy with the job this flooring company did installing our luxury Vinyl Flooring! The workmanship was excellent, the attention to detail was outstanding and the finished floors looked beautiful.',
+    source: 'Google',
+  },
   {
     author: 'Homeowner, Central Florida',
     rating: 5,
@@ -31,3 +43,11 @@ export const REVIEWS: Review[] = [
     source: 'Google',
   },
 ];
+
+// Review quoted under the hero buttons on / and /lvp. Chosen by hand, never by position:
+// it must be a paying client with no family or business tie to the owner (FTC material
+// connection). Tom Anischko: whole-house LVP in Lakeland, installed Nov 2026.
+export const HERO_REVIEW: Review = REVIEWS.find((r) => r.author === 'Tom Anischko') as Review;
+
+// Two-card review sections lower on the page skip the hero review so it is not shown twice.
+export const STRIP_REVIEWS: Review[] = REVIEWS.filter((r) => r !== HERO_REVIEW).slice(0, 2);

@@ -3,7 +3,7 @@
 import { geoCityHtml } from '@/lib/geo';
 import { BUSINESS_PHONE, CLAIMS, MEASURE_CTA, SUPPLIER } from '@/lib/site';
 import { DURALAST_COLLECTIONS } from '@/data/duralast';
-import { REVIEWS } from '@/data/reviews';
+import { HERO_REVIEW, STRIP_REVIEWS } from '@/data/reviews';
 import { CITY_LINKS } from '@/data/cities';
 import { PROJECTS } from '@/data/projects';
 import { HOME_FAQS } from '@/data/faqs';
@@ -14,14 +14,12 @@ const esc = (s: string) =>
 
 const TOTAL_COLORS = DURALAST_COLLECTIONS.reduce((n, c) => n + c.colors.length, 0);
 
-// First real Google review that shows the reviewer's name (data/reviews.ts, verbatim).
-export const NAMED_REVIEW = REVIEWS.find((r) => !/^homeowner\b/i.test(r.author)) ?? REVIEWS[0];
 
 // One named Google review plus the insurance line, shown right under the hero buttons.
 export function heroProofHtml(cls = 'v6-proof'): string {
-  const r = NAMED_REVIEW;
+  const r = HERO_REVIEW;
   return `<figure class="${cls}">
-      <blockquote><span class="hp-stars" role="img" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}</span><p>“${esc(r.text)}”</p></blockquote>
+      <blockquote><span class="hp-stars" role="img" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}</span><p>“${esc(r.excerpt ?? r.text)}”</p></blockquote>
       <figcaption><b>${esc(r.author)}</b>, Google review · <a href="/reviews">Read all reviews</a></figcaption>
       <p class="hp-ins">${esc(CLAIMS.insuranceText)}</p>
     </figure>`;
@@ -168,7 +166,7 @@ export function v6StepsHtml(): string {
 }
 
 export function v6ReviewsHtml(): string {
-  const q = REVIEWS.slice(0, 2)
+  const q = STRIP_REVIEWS
     .map(
       (r) =>
         `<blockquote><p>“${esc(r.text)}”</p><cite><span class="v6-stars" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</span><b>${esc(r.author)}</b>, Google review</cite></blockquote>`,
