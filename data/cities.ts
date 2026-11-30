@@ -179,7 +179,7 @@ export const CITIES: City[] = [
     faqs: [
       {
         q: 'Can you install LVP over my existing tile?',
-        a: `Sometimes. If the tile is well bonded, flat, and the grout lines aren't deep, SPC can float over it, which saves demo cost and dust. If tiles are hollow or cracked, or the added height causes trouble at doors, it has to come up. I check with a tap test and a straightedge and tell you which way I'd go and why.`,
+        a: `It depends on the tile and the slab. Loose, cracked or hollow tile, deep grout lines and extra floor height at doors all matter. We check at the free measure whether the tile must come out, and if it does, tile removal is added to your written quote.`,
       },
       {
         q: 'How long will my rental be offline?',
