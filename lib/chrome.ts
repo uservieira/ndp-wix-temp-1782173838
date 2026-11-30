@@ -3,7 +3,7 @@
 import { geoCityHtml } from '@/lib/geo';
 import { CITY_LINKS, type Faq } from '@/data/cities';
 import { REVIEWS } from '@/data/reviews';
-import { BUSINESS, BUSINESS_PHONE, CLAIMS, HOURS } from '@/lib/site';
+import { BUSINESS, BUSINESS_PHONE, CLAIMS, HOURS, MEASURE_CTA } from '@/lib/site';
 
 export function serviceAreasHtml(variant: 'section' | 'footer' = 'section'): string {
   const items = CITY_LINKS.map(
@@ -156,7 +156,7 @@ export function siteFooterHtml(): string {
         <li><a href="/warranty">Written warranty</a></li>
         <li><a href="/no-surprise-charges">No surprise charges</a></li>
         <li><a href="/in-home-showroom">In-Home Showroom</a></li>
-        <li><a href="/form">Get a quote</a></li>
+        <li><a href="${MEASURE_CTA.href}">${MEASURE_CTA.label}</a></li>
       </ul>
     </div>
 

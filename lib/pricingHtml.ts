@@ -63,7 +63,7 @@ export function lvpTiersHtml(opts: {
           <li><a href="/warranty">3-year workmanship warranty</a></li>
           <li>Durato Lifetime Limited Residential Warranty on the plank</li>
         </ul>
-        <a class="btn btn-tier" href="${href('standard')}" data-tier="standard">Get a free measure</a>
+        <a class="btn btn-tier" href="${href('standard')}" data-tier="standard">Free in-home measure</a>
         <p class="tier-note">Final price confirmed after in-home measurement.</p>
       </div>
 
@@ -124,7 +124,7 @@ export function tileTiersHtml(opts: {
           <li>Straight or brick-pattern layout</li>
           <li>Cleanup &amp; haul-away</li>
         </ul>
-        <a class="btn btn-tier" href="${opts.floorHref}" data-tier="tile-floor">Get a free measure</a>
+        <a class="btn btn-tier" href="${opts.floorHref}" data-tier="tile-floor">Free in-home measure</a>
         <div class="tier-scope">
           Tile material is either supplied by you or sourced for your specific job.
           Your written quote covers the exact scope we measure.

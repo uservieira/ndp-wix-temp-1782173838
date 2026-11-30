@@ -1,4 +1,5 @@
 import type { Project } from '@/data/projects';
+import { MEASURE_CTA } from '@/lib/site';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -23,7 +24,7 @@ export function projectCaseHtml(p: Project, headingTag: 'h2' | 'h3' = 'h2'): str
         <${sub}>What we did</${sub}>
         <ul>${p.scope.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
         ${p.credit ? `<p class="pcase-credit">${esc(p.credit.name)}'s job. <a href="${p.credit.href}" target="_blank" rel="noopener">${esc(p.credit.label)}</a></p>` : ''}
-        ${p.product ? `<a class="btn btn-primary" href="${p.product.href}">Get a quote for ${esc(p.product.color)}</a>` : '<a class="btn btn-primary" href="/form">Get my price</a>'}
+        ${p.product ? `<a class="btn btn-primary" href="${p.product.href}">Get a quote for ${esc(p.product.color)}</a>` : `<a class="btn btn-primary" href="${MEASURE_CTA.href}">${MEASURE_CTA.label}</a>`}
       </div>
     </article>`;
 }
@@ -31,12 +32,15 @@ export function projectCaseHtml(p: Project, headingTag: 'h2' | 'h3' = 'h2'): str
 const coverOf = (p: Project) => p.cover ?? p.gallery?.[0] ?? p.pairs?.[0]?.after;
 
 // Homepage catalog: one card per job, linking to its write-up on /projects.
-export function projectCatalogHtml(list: Project[]): string {
+// phoneLimit: cards past this count get .proj-more, which phones hide (desktop keeps the full grid).
+export function projectCatalogHtml(list: Project[], phoneLimit?: number): string {
+  let shown = 0;
   return list
     .map((p) => {
       const c = coverOf(p);
       if (!c) return '';
-      return `<a class="tile-card proj-card" href="/projects#${p.id}"><figure>
+      const extra = phoneLimit !== undefined && shown++ >= phoneLimit ? ' proj-more' : '';
+      return `<a class="tile-card proj-card${extra}" href="/projects#${p.id}"><figure>
         <picture>
           <source type="image/webp" srcset="${c.src}-md.webp 800w, ${c.src}-lg.webp 1600w" sizes="(min-width:1000px) 33vw, (min-width:640px) 50vw, 100vw" />
           <img src="${c.src}-md.jpg" alt="${esc(c.alt)}" loading="lazy" decoding="async" width="600" height="800" />

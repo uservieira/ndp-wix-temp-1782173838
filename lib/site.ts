@@ -124,3 +124,10 @@ export const CLAIMS = {
   experienceText: 'An LLC since 2024, with experienced installers.',
   experienceShort: 'LLC since 2024',
 } as const;
+
+// The one primary button on every page. Change the label or the destination here only.
+// href stays on the quote form, where these buttons already pointed.
+export const MEASURE_CTA = {
+  label: 'Free in-home measure',
+  href: '/form',
+} as const;

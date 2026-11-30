@@ -10,7 +10,8 @@ import { HOME_FAQS, LVP_PROCESS_FAQS } from '@/data/faqs';
 import { PROJECTS } from '@/data/projects';
 import { cityHeaderHtml, reviewStripHtml, siteFooterHtml } from '@/lib/chrome';
 import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
-import { BUSINESS, BUSINESS_PHONE, CLAIMS, BASEBOARD_ADDON } from '@/lib/site';
+import { BUSINESS, BUSINESS_PHONE, CLAIMS, BASEBOARD_ADDON, MEASURE_CTA } from '@/lib/site';
+import { heroProofHtml } from '@/lib/homeV6';
 import { priceText } from '@/lib/pricingHtml';
 import { projectCaseHtml } from '@/lib/projectHtml';
 
@@ -46,9 +47,10 @@ ${cityHeaderHtml()}
       <h1>LVP flooring, supplied and installed from ${priceText('entry')}/sqft</h1>
       <div class="byline">Free in-home measure. Written quote typically within 24 hours. ${esc(CLAIMS.experienceShort)}.</div>
       <div class="lvp-hero-ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;">
-        <a class="btn btn-primary" href="/form">Get a free quote ${ARROW}</a>
+        <a class="btn btn-primary" href="${MEASURE_CTA.href}">${MEASURE_CTA.label} ${ARROW}</a>
         <a class="btn btn-white" href="tel:${BUSINESS_PHONE.e164}">Call ${BUSINESS_PHONE.display}</a>
       </div>
+      ${heroProofHtml('hero-proof')}
     </div>
   </div>
 
@@ -67,7 +69,7 @@ ${job ? `<section class="city-featured-job">\n<h2>A recent job, before the furni
   <div class="pp-item"><span class="pp-num">Quoted</span><span class="pp-label">Labor-only — you supply the LVP (in-home quote)</span></div>
 </div>
 <p>Pricing is per square foot, all in, and each tier spells out what's included. Every package includes quarter round. Standard adds carpet demo and haul-away and minor subfloor prep. Premium adds a documented flatness check, a slab moisture reading, written walkthroughs, and a warranty job file. New baseboards are a flat $${BASEBOARD_ADDON.price.toFixed(2)} per linear foot add-on on any package. No trip charges. No surprise line items. Stairs and labor-only work are quoted at the free in-home measure.</p>
-<p><a href="/form"><strong>See your number in the quote form</strong></a></p>
+<p class="article-cta"><a class="btn btn-primary" href="${MEASURE_CTA.href}">${MEASURE_CTA.label} ${ARROW}</a></p>
 
 <h2>How an install runs, step by step</h2>
 <h3>Free in-home measure</h3>
@@ -93,7 +95,7 @@ ${faqs}
 
 <h2>Get a real number for your home</h2>
 <p>Every home is a little different, so the honest answer to "what will mine cost" is: let me see it. The measure is free, and you'll have a written quote typically within 24 hours.</p>
-<p><a href="/form"><strong>Send me the details of your space</strong></a> or call <a href="tel:${BUSINESS_PHONE.e164}">${BUSINESS_PHONE.display}</a> and I'll get you a real number, fast.</p>
+<p class="article-cta"><a class="btn btn-primary" href="${MEASURE_CTA.href}">${MEASURE_CTA.label} ${ARROW}</a> <a class="btn btn-ghost" href="tel:${BUSINESS_PHONE.e164}">Call ${BUSINESS_PHONE.display}</a></p>
 
     </div>
   </div>
@@ -103,8 +105,8 @@ ${faqs}
   <section class="post-cta">
     <div class="pc-inner">
       <h2>Ready to get a <em>real number</em> for your floors?</h2>
-      <a class="btn btn-white" href="/form">
-        Get a free quote
+      <a class="btn btn-white" href="${MEASURE_CTA.href}">
+        ${MEASURE_CTA.label}
         ${ARROW}
       </a>
     </div>
