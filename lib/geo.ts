@@ -1,7 +1,9 @@
 // Service-area personalization. The server always renders the default city
 // (what Google indexes); the browser swaps in the visitor's city from
 // /api/geo only when it is on this whitelist.
-// Whitelist: places within 30 miles (straight line) of Lake Buena Vista, FL.
+// Whitelist: places within 30 miles (straight line) of Lake Buena Vista, FL,
+// plus every city the site shows (city pages, service area, project cities),
+// so no city we name falls back to Orlando.
 export const DEFAULT_GEO_CITY = 'Orlando';
 
 export const GEO_CITY_WHITELIST = [
@@ -10,7 +12,9 @@ export const GEO_CITY_WHITELIST = [
   'Ocoee', 'Winter Garden', 'Oakland', 'Pine Hills', 'Orlando', 'Davenport', 'Montverde', 'Minneola',
   'Clermont', 'Poinciana', 'St. Cloud', 'Winter Park', 'Maitland', 'Haines City', 'Apopka',
   'Altamonte Springs', 'Groveland', 'Polk City', 'Casselberry', 'Lake Alfred', 'Lake Hamilton', 'Mascotte',
-  'Winter Springs', 'Dundee', 'Auburndale', 'Oviedo', 'Harmony', 'Winter Haven',
+  'Winter Springs', 'Dundee', 'Auburndale', 'Oviedo', 'Harmony', 'Winter Haven', 'Alafaya',
+  // Shown on the site but past 30 miles: Lakeland city page and jobs, Viera project.
+  'Lakeland', 'Viera',
 ] as const;
 
 const norm = (s: string) => s.toLowerCase().replace(/^saint /, 'st. ').replace(/^st /, 'st. ').replace(/[^a-z. ]/g, '').trim();
