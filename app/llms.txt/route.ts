@@ -8,6 +8,7 @@ import { holoAsBlogPosts } from '@/lib/holo/posts';
 import { PROJECTS } from '@/data/projects';
 import { REVIEWS } from '@/data/reviews';
 import { LVP_PROCESS_FAQS } from '@/data/faqs';
+import { SERVICE_AREA_LLM } from '@/lib/geo';
 import { WARRANTY_TIERS, WARRANTY_COVERS, WARRANTY_EXCLUDES, SHOWROOM, NO_SURPRISE } from '@/data/trust';
 
 export const dynamic = 'force-static';
@@ -24,7 +25,7 @@ export function GET() {
 
   const body = `# ${BUSINESS.name}
 
-> ${BUSINESS.name} (${BUSINESS.legalName}) is a local LVP flooring installer based in ${BUSINESS.locality}, FL, serving about a 30-mile radius around Lake Buena Vista in Central Florida, including Orlando, Kissimmee, Davenport, Clermont, Haines City, Winter Haven and Lakeland. Luxury vinyl plank supplied and installed from $${PRICING.lvpFrom.toFixed(2)}/sq ft with ${SUPPLIER.name} (also sold as ${SUPPLIER.altName}) flooring, plus tile installation and interior remodeling.
+> ${BUSINESS.name} (${BUSINESS.legalName}) is a local LVP flooring installer based in ${BUSINESS.locality}, FL, serving ${SERVICE_AREA_LLM} in Central Florida, including Orlando, Kissimmee, Davenport, Clermont, Haines City, Winter Haven and Lakeland. Luxury vinyl plank supplied and installed from $${PRICING.lvpFrom.toFixed(2)}/sq ft with ${SUPPLIER.name} (also sold as ${SUPPLIER.altName}) flooring, plus tile installation and interior remodeling.
 
 ## Key facts
 - Phone and text: ${BUSINESS_PHONE.display}

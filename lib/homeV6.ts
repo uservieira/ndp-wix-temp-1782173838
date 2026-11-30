@@ -1,5 +1,6 @@
 // Homepage "option 6" (Oct 2026): Bright showroom hero + Duralast plank picker,
 // logo C type (Archivo condensed) and the yard-sign palette.
+import { geoCityHtml } from '@/lib/geo';
 import { BUSINESS_PHONE, SUPPLIER } from '@/lib/site';
 import { DURALAST_COLLECTIONS } from '@/data/duralast';
 import { REVIEWS } from '@/data/reviews';
@@ -185,7 +186,7 @@ export function v6AreasHtml(): string {
 <section class="v6-sec" id="service-areas">
   <div class="v6-wrap">
     <h2>Where we install</h2>
-    <p class="v6-intro">Based in Davenport, working about 30 miles around Lake Buena Vista, from Orlando to Lakeland. Tap your city for local pricing and ZIP codes.</p>
+    <p class="v6-intro">Serving ${geoCityHtml()} and surrounding areas. Tap your city for local pricing and ZIP codes.</p>
     <ul class="v6-areas">${CITY_LINKS.filter((c, i, a) => a.findIndex((x) => x.name === c.name) === i).map((c) => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join('')}</ul>
     ${latestJobHtml()}  </div>
 </section>`;

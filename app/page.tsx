@@ -1,3 +1,4 @@
+import { geoCityHtml } from '@/lib/geo';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { BUSINESS_PHONE } from '@/lib/site';
@@ -141,7 +142,7 @@ ${v6FinalHtml()}
           </div>
           <div>
             <dt>Service area</dt>
-            <dd>About 30 miles around Lake Buena Vista: Orlando, Kissimmee, Davenport, Clermont, Haines City, Winter Haven, Lakeland &amp; nearby</dd>
+            <dd>${geoCityHtml()} and surrounding areas: Kissimmee, Davenport, Clermont, Haines City, Winter Haven, Lakeland &amp; nearby</dd>
           </div>
           <div>
             <dt>Payment methods</dt>

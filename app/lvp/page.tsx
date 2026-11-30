@@ -1,5 +1,6 @@
 // Area-wide LVP landing page for Google Search ads. Same structure as the city pages
 // (which hold ad visitors far better than the homepage), but for the whole service area.
+import { geoCityHtml } from '@/lib/geo';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import JsonLd from '@/components/JsonLd';
@@ -79,7 +80,7 @@ ${job ? `<section class="city-featured-job">\n<h2>A recent job, before the furni
 <p>Planks click in fast when the prep is right. Baseboards and transitions go in at the end, and the site gets cleaned before we leave.</p>
 
 <h2>Where we install</h2>
-<p>We cover about 30 miles around Lake Buena Vista: Orlando, Kissimmee, Davenport, Clermont, Haines City, Winter Haven, Lakeland and the towns in between. If your job is a little farther out, ask. We travel when the job calls for it.</p>
+<p>We serve ${geoCityHtml()} and surrounding areas, including Orlando, Kissimmee, Davenport, Clermont, Haines City, Winter Haven, Lakeland and the towns in between. If your job is a little farther out, ask. We travel when the job calls for it.</p>
 <ul class="city-related">
 ${CITY_LINKS.map((c) => `  <li><a href="${c.path}">${esc(c.anchor)}</a></li>`).join('\n')}
 </ul>
