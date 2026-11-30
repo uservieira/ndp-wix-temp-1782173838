@@ -169,18 +169,6 @@ export function v6ReviewsHtml(): string {
 </section>`;
 }
 
-// Newest real job with a "Month YYYY" completion date. Updates itself when a newer project is added to data/projects.ts.
-const LATEST_EXCLUDED_CITIES = ['Lakeland'];
-function latestJobHtml(): string {
-  const dated = PROJECTS.map((p, i) => ({ p, i, t: Date.parse(`1 ${p.completed}`) }))
-    .filter((x) => !Number.isNaN(x.t) && /[a-z]/i.test(x.p.completed) && !LATEST_EXCLUDED_CITIES.includes(x.p.city ?? ''));
-  if (!dated.length) return '';
-  dated.sort((a, b) => b.t - a.t || a.i - b.i);
-  const { p } = dated[0];
-  const where = p.city ? `, ${esc(p.city)}` : '';
-  return `<p class="v6-intro">Latest job (${esc(p.completed)}): <a href="/projects#${p.id}">${esc(p.title)}${where}. See the photos</a>.</p>`;
-}
-
 export function v6AreasHtml(): string {
   return `
 <section class="v6-sec" id="service-areas">
@@ -188,7 +176,7 @@ export function v6AreasHtml(): string {
     <h2>Where we install</h2>
     <p class="v6-intro">Serving ${geoCityHtml()} and surrounding areas. Tap your city for local pricing and ZIP codes.</p>
     <ul class="v6-areas">${CITY_LINKS.filter((c, i, a) => a.findIndex((x) => x.name === c.name) === i).map((c) => `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join('')}</ul>
-    ${latestJobHtml()}  </div>
+  </div>
 </section>`;
 }
 
