@@ -7,7 +7,7 @@ import { BUSINESS_PHONE, MEASURE_CTA } from '@/lib/site';
 
 const KEY = 'ndp_promo_popup_v1';
 const EXPIRES = new Date('2026-12-31T23:59:59-05:00');
-const SKIP_PATHS = ['/form', '/callback', '/review', '/refer', '/quote-follow-ups'];
+const SKIP_PATHS = ['/form', '/scan', '/callback', '/review', '/refer', '/quote-follow-ups'];
 const WAIT_MS = 45000; // never sooner than this unless the visitor is halfway down the page
 const SCROLL_SHARE = 0.5;
 
