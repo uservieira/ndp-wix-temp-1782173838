@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
   title: 'Terms of Service',
   description:
-    'Terms of Service for New Design Pro flooring and remodeling: quote requests, the SMS text program, deposits and payments, and Florida governing law. Read first.',
+    'Terms of Service for New Design Pro flooring and remodeling: quote requests, the SMS text program, payments, and Florida governing law. Read first.',
   robots: { index: false, follow: true },
 };
 
@@ -69,10 +69,10 @@ const PAGE_HTML = `
     <p>Supported US carriers include AT&amp;T, Verizon, T-Mobile, and most regional carriers. Carriers are not liable for delayed or undelivered messages.</p>
 
     <h2>Services and installations</h2>
-    <p>New Design Pro is a residential remodeling and flooring installation business. All work is subject to a separate written services agreement, which will detail scope, price, deposit, timeline, warranties, and cancellation terms. We are not a licensed general contractor. Any licensed-trade work is coordinated with licensed trade partners. ${CLAIMS.insuranceText}</p>
+    <p>New Design Pro is a residential remodeling and flooring installation business. All work is subject to a separate written services agreement, which will detail scope, price, payment terms, timeline, warranties, and cancellation terms. We are not a licensed general contractor. Any licensed-trade work is coordinated with licensed trade partners. ${CLAIMS.insuranceText}</p>
 
     <h2>Payments</h2>
-    <p>A 50% deposit is typically required to schedule an installation, with the balance due upon completion.</p>
+    <p>Payment terms are set out in your written services agreement. We go over payment and scheduling at the free in-home measure.</p>
 
     <h2>Intellectual property</h2>
     <p>All content on newdesignpro.com — including photographs, text, logos, and video — is owned by Huios Construction LLC or its licensors. You may not copy, reproduce, or redistribute content without written permission.</p>
